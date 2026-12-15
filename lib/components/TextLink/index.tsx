@@ -1,0 +1,81 @@
+import type { ReactElement } from "react";
+import { Pressable } from "react-native";
+import type { GestureResponderEvent, StyleProp, ViewStyle } from "react-native";
+
+import { Icon } from "../../icons/Icon";
+import { useTheme } from "../../theme/ThemeProvider";
+import { Text } from "../Text";
+import createStyles from "./styles";
+
+export type TextLinkProps = {
+  children: string;
+  /** Navigation is the app's: open the screen or the URL here. */
+  onPress: (event: GestureResponderEvent) => void;
+  /**
+   * `standalone` (default): its own 44-point target ("Tümü", "Şifremi unuttum"). `inline`: a word
+   * inside a `Text`, underlined.
+   */
+  variant?: "standalone" | "inline";
+  /** A chevron after a standalone link. */
+  hasArrow?: boolean;
+  tone?: "brand" | "muted";
+  size?: "sm" | "md";
+  "aria-label"?: string;
+  testID?: string;
+  /** Layout of a standalone link (margin). */
+  style?: StyleProp<ViewStyle>;
+};
+
+/** A link in text or on its own; the app performs the navigation in `onPress`. */
+export const TextLink = ({
+  children,
+  onPress,
+  variant = "standalone",
+  hasArrow = false,
+  tone = "brand",
+  size = "md",
+  "aria-label": label,
+  testID,
+  style,
+}: TextLinkProps): ReactElement => {
+  const theme = useTheme();
+  const styles = createStyles(theme);
+  const color = tone === "brand" ? "primaryText" : "text2";
+  const type = size === "sm" ? "small" : "body";
+  if (variant === "inline") {
+    return (
+      <Text
+        role="link"
+        aria-label={label}
+        onPress={onPress}
+        testID={testID}
+        variant={type}
+        weight="medium"
+        color={color}
+        style={styles.inline}
+      >
+        {children}
+      </Text>
+    );
+  }
+  return (
+    <Pressable
+      role="link"
+      aria-label={label ?? children}
+      onPress={onPress}
+      testID={testID}
+      style={({ pressed }) => [
+        styles.standalone,
+        pressed && styles.pressed,
+        style,
+      ]}
+    >
+      <Text variant={type} weight="semibold" color={color}>
+        {children}
+      </Text>
+      {hasArrow ? (
+        <Icon name="chevronRight" size={14} color={theme.color[color]} />
+      ) : null}
+    </Pressable>
+  );
+};

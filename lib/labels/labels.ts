@@ -17,14 +17,41 @@ export const DEFAULT_LABELS = {
   decrease: "Azalt",
   selected: "seçili",
   search: "Ara",
-  ratingOf: (value: number, max: number) => `${max} üzerinden ${value}`,
+  ratingOf: (value: number, max: number) =>
+    `${max} üzerinden ${String(value).replace(".", ",")}`,
   stepOf: (current: number, total: number) => `Adım ${current} / ${total}`,
   characterCount: (count: number, max: number) => `${count} / ${max}`,
   addPhoto: "Fotoğraf ekle",
   remove: "Kaldır",
   // --- form controls (group A) ---
+  currency: "TL",
+  selectPlaceholder: "Seçin",
+  removeItem: (name: string) => `Kaldır: ${name}`,
   // --- end form controls ---
   // --- surfaces and feedback (group B) ---
+  cancel: "Vazgeç",
+  send: "Gönder",
+  attach: "Dosya ekle",
+  message: "Mesaj",
+  messagePlaceholder: "Mesaj yazın",
+  emptyValue: "–",
+  countOverflow: (max: number) => `${max}+`,
+  newCount: (count: string) => `${count} yeni`,
+  notifications: "Bildirimler",
+  pageOf: (current: number, total: number) => `Sayfa ${current} / ${total}`,
+  percent: (value: number) => `%${value}`,
+  stepDone: "tamamlandı",
+  stepCurrent: "şu anki adım",
+  timelineDone: "Tamamlandı",
+  timelineCurrent: "Sürüyor",
+  timelinePending: "Bekliyor",
+  timelineFailed: "Başarısız",
+  chatMine: "Siz",
+  chatSending: "Gönderiliyor",
+  chatSent: "Gönderildi",
+  chatDelivered: "İletildi",
+  chatRead: "Okundu",
+  chatFailed: "Gönderilemedi",
   // --- end surfaces and feedback ---
 } as const;
 

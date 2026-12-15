@@ -1,0 +1,80 @@
+import type { ReactElement, ReactNode } from "react";
+import { View } from "react-native";
+import type { StyleProp, ViewStyle } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Icon } from "../../icons/Icon";
+import { useLabels } from "../../labels/LabelsProvider";
+import { useTheme } from "../../theme/ThemeProvider";
+import { IconButton } from "../IconButton";
+import { Text } from "../Text";
+import createStyles from "./styles";
+
+export type AppBarProps = {
+  title: string;
+  /** One line under the title ("3 ürün", the plate of a vehicle). */
+  subtitle?: string;
+  /** Shows the back button (labels.back); the app pops its navigator here. */
+  onBack?: () => void;
+  /** IconButtons (or a Menu) at the end. */
+  actions?: ReactNode;
+  /** Pads the bar below the status bar (default on); off when a navigator header already does. */
+  hasSafeAreaTop?: boolean;
+  /** No rule under the bar (a bar above Tabs that draw their own). */
+  isFlat?: boolean;
+  testID?: string;
+  style?: StyleProp<ViewStyle>;
+};
+
+/** The top bar of a screen: back, title and subtitle, actions; sits below the status bar. */
+export const AppBar = ({
+  title,
+  subtitle,
+  onBack,
+  actions,
+  hasSafeAreaTop = true,
+  isFlat = false,
+  testID,
+  style,
+}: AppBarProps): ReactElement => {
+  const theme = useTheme();
+  const labels = useLabels();
+  const styles = createStyles(theme);
+  const insets = useSafeAreaInsets();
+  return (
+    <View
+      testID={testID}
+      style={[
+        styles.bar,
+        isFlat && styles.flat,
+        { paddingTop: hasSafeAreaTop ? insets.top : 0 },
+        style,
+      ]}
+    >
+      <View style={styles.row}>
+        {onBack ? (
+          <IconButton
+            aria-label={labels.back}
+            onPress={onBack}
+            renderIcon={(color) => (
+              <Icon name="arrowLeft" size={22} color={color} />
+            )}
+          />
+        ) : null}
+        <View
+          style={[styles.title, !onBack && { paddingLeft: theme.space[2] }]}
+        >
+          <Text role="heading" variant="title4" numberOfLines={1}>
+            {title}
+          </Text>
+          {subtitle ? (
+            <Text variant="small" color="text2" numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
+        {actions ? <View style={styles.actions}>{actions}</View> : null}
+      </View>
+    </View>
+  );
+};

@@ -6,8 +6,10 @@ import { createRequire } from "node:module";
 
 const ICONS = [
   "arrow-left",
+  "arrow-up",
   "camera",
   "check-circle",
+  "check2-all",
   "check-lg",
   "chevron-down",
   "chevron-left",
@@ -21,6 +23,7 @@ const ICONS = [
   "eye-slash",
   "image",
   "info-circle",
+  "paperclip",
   "plus-lg",
   "search",
   "star",

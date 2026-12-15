@@ -78,13 +78,82 @@ expect(checkTheme(createTheme("dark", BRAND))).toEqual([]);
 
 ## Components
 
+Wrap the app in `SafeAreaProvider` (from `react-native-safe-area-context`): `AppBar`,
+`BottomTabBar`, `StickyActionBar`, `MessageComposer` and `ToastHub` read the insets and throw
+without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near the root.
+
+### Basics
+
 | Component    | Notes                                                                                                                                                                                                                                            |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Text`       | `variant` (typography role), `weight`, `color` (colour role), `align`                                                                                                                                                                            |
 | `Button`     | `variant`: `primary` · `accent` · `secondary` · `outline` · `soft` · `ghost` · `danger`; `size`: `small` 36 · `medium` 44 · `large` 48 (theme `control`); `isDisabled` with `disabledReason`, `isLoading`, `isFullWidth`, `iconStart`, `iconEnd` |
 | `IconButton` | `renderIcon(color)`, required `aria-label`; `variant`: `ghost` · `secondary` · `outline` · `solid` · `accent` · `danger`                                                                                                                         |
+| `TextLink`   | `onPress`, `variant`: `standalone` (44 pt) · `inline`, `hasArrow`, `tone`, `size`                                                                                                                                                                |
 | `Spinner`    | `size`, `color`, `aria-label`                                                                                                                                                                                                                    |
 | `Icon`       | the built-in Bootstrap Icons the components use                                                                                                                                                                                                  |
+
+### Form controls
+
+| Component                | Notes                                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `Field`                  | `label`, `children(props)` (`FieldChildProps`), `hint`, `error` (announced), `isRequired`, `isLabelHidden`                                |
+| `ReadOnlyValue`          | `label`, `value`; read as one element                                                                                                     |
+| `Input`                  | `type`: `text` · `email` · `tel` · `number`; `iconStart`, `suffix`, `isClearable` + `onClear`, `isDisabled`, `isReadOnly`, `aria-invalid` |
+| `PasswordInput`          | show/hide button; `showLabel`, `hideLabel`                                                                                                |
+| `Textarea`               | `rows` (4), `maxLength` + `hasCounter`                                                                                                    |
+| `MoneyInput`             | `value` in minor units or `null`, `onChange`, `minorDigits` (2), `currency` ("TL"), `max`, `allowNegative`; "1.234,56" at rest            |
+| `SearchField`            | `query`, `onQueryChange`, `onSubmit(query)`, `label`                                                                                      |
+| `Checkbox`               | `label`, `isChecked`, `onChange(bool)`, `isIndeterminate`, `hint`, `error`, `isDisabled`                                                  |
+| `Switch`                 | `label` (always first), `isChecked`, `onChange`, `hint`, `error`, `isDisabled`                                                            |
+| `RadioGroup` + `Radio`   | group: `label`, `value`, `onChange`, `isDisabled`; radio: `value`, `label`, `hint`, `error`                                               |
+| `RadioCard`              | `value`, `title`, `description`, `media`; in a `RadioGroup` or alone with `isSelected`                                                    |
+| `Chip`                   | `icon`, `count`, `isSelected`, `onPress`, `onRemove`, `size`: `sm` · `md`, `shape`: `chip` · `tile`                                       |
+| `ChipGroup`              | `options`, `label`, single (`value`/`onChange`) or `isMultiple`; `layout`: `wrap` · `scroll` · `grid` (+ `columns`)                       |
+| `SegmentedControl`       | `options`, `value`, `onChange`, `label`, `isIconOnly`, `isDisabled`                                                                       |
+| `QuantityStepper`        | `value`, `onChange`, `label`, `min`, `max`, `step`; adjustable for screen readers                                                         |
+| `Rating` / `RatingInput` | `value` (fractional fill), `max` (5), `count`, `size` / `onChange`, `label`; 44 pt stars                                                  |
+| `OtpInput`               | `value`, `onChange`, `onComplete`, `label`, `length` (6); paste and SMS autofill fill every box                                           |
+| `BottomSheet`            | `isOpen`, `onClose`, `title`, `children`, `footer`, `isDismissible`                                                                       |
+| `Select`                 | `options`, `value`, `onChange`, `label`, `placeholder`, `icon`, `isDisabled`; opens in a `BottomSheet`                                    |
+
+### Surfaces and navigation
+
+| Component                | Notes                                                                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `Card`                   | `onPress`, `isSelected`, `isFlush`, `aria-label`                                                                                         |
+| `ListGroup` + `ListItem` | item: `title`, `description`, `renderIcon(color)`, `value`, `trailing`, `hasChevron`, `variant`: `default` · `destructive`, `isDisabled` |
+| `DescriptionList`        | `items` `{ term, description }`, `valueAlign`                                                                                            |
+| `TotalsList`             | `items` `{ term, description, isTotal, isNegative }` (preformatted amounts)                                                              |
+| `SectionHeader`          | `title`, `description`, `action`, `size`                                                                                                 |
+| `Divider`                | `label`                                                                                                                                  |
+| `AppBar`                 | `title`, `subtitle`, `onBack`, `actions`, `hasSafeAreaTop`, `isFlat`                                                                     |
+| `Tabs` / `StatusTabs`    | `items` `{ id, label, count }`, `activeId`, `onChange`, `isScrollable`                                                                   |
+| `BottomTabBar`           | `items` `{ key, label, renderIcon(color, isActive), badge }`, `activeKey`, `onSelect`                                                    |
+| `StickyActionBar`        | `info`, actions as `children`, `hasSafeAreaBottom`                                                                                       |
+| `PageIndicator`          | `count`, `index`, `onChange`                                                                                                             |
+| `Steps`                  | `steps`, `currentIndex`, `variant`: `segmented` · `stepper`                                                                              |
+| `Timeline`               | `events` `{ id, title, time, description, status }`                                                                                      |
+| `Avatar`                 | `name`, `imageUrl` (initials on error), `size`, `shape`, `hasRing`                                                                       |
+| `Menu`                   | `items` `{ id, label, renderIcon, onSelect, isDisabled, isDanger }`, `label`, `align`                                                    |
+
+### Feedback and overlays
+
+| Component                   | Notes                                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `Badge` / `StatusBadge`     | `tone` (status roles), `variant`: `soft` · `solid` · `outline`                                     |
+| `CountBadge`                | `count`, `max` (99+), `tone`, `isDecorative`; nothing at 0                                         |
+| `StatusDot`                 | `tone`, `label` (always shown)                                                                     |
+| `Alert`                     | `tone`: `info` · `success` · `warning` · `danger`, `title`, `action`, `onClose`                    |
+| `ToastHub` + `useToast()`   | `show` · `success` · `error` · `info` · `dismiss` · `clear`; at most 3, 4 s                        |
+| `EmptyState`                | `icon`, `title`, `description`, `action`, `secondaryAction`, `tone`: `empty` · `error` + `onRetry` |
+| `OfflineBanner`             | `message`, `onRetry`                                                                               |
+| `Skeleton` / `SkeletonText` | `width`, `height`, `variant` / `lines`; still under reduced motion                                 |
+| `Progress`                  | `value`, `max`, `label`, `valueText`, `tone`, `size`                                               |
+| `Dialog`                    | `isOpen`, `onClose`, `title`, `description`, `primaryAction`, `footer`, `isDismissable`            |
+| `ConfirmDialog`             | `onConfirm` (spins while its promise runs), `confirmLabel`, `variant: destructive`                 |
+| `ChatBubble`                | `author`: `mine` · `theirs`, `authorName`, `time`, `status`                                        |
+| `MessageComposer`           | `value`, `onChange`, `onSubmit(trimmed)`, `onAttach`, `maxLength`, `isBusy`                        |
 
 ## Labels
 

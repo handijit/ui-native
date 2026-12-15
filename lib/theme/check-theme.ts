@@ -23,6 +23,7 @@ const PAIRS: ReadonlyArray<readonly [ColorRole, ColorRole, number]> = [
   ["neutralFg", "neutralBg", 4.5],
   ["borderControl", "bgSurface", 3],
   ["focus", "bgSurface", 3],
+  ["favorite", "bgSurface", 3],
 ];
 
 export type ContrastProblem = {
