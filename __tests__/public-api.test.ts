@@ -16,6 +16,10 @@ const EXPECTED_EXPORTS = [
   "textStyle",
   "useLabels",
   "useTheme",
+  // --- form controls (group A) ---
+  // --- end form controls ---
+  // --- surfaces and feedback (group B) ---
+  // --- end surfaces and feedback ---
 ];
 
 it("exports exactly the public API", () => {

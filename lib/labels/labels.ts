@@ -22,6 +22,10 @@ export const DEFAULT_LABELS = {
   characterCount: (count: number, max: number) => `${count} / ${max}`,
   addPhoto: "Fotoğraf ekle",
   remove: "Kaldır",
+  // --- form controls (group A) ---
+  // --- end form controls ---
+  // --- surfaces and feedback (group B) ---
+  // --- end surfaces and feedback ---
 } as const;
 
 export type Labels = {
