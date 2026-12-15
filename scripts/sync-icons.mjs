@@ -1,30 +1,40 @@
 // Copies the path data of the few Bootstrap Icons (MIT, the web library's icon set) that the
 // components draw themselves into lib/icons/paths.generated.ts. Apps pass their own icons as
-// elements; this list grows only when a component needs a new built-in icon.
+// elements; this list grows only when a component needs a new built-in icon, or an EmptyState
+// needs one a commerce app's empty screens share (cart, box, heart, bell, chat, geo-alt,
+// credit-card, receipt).
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const ICONS = [
   "arrow-left",
   "arrow-up",
+  "bell",
+  "box",
   "camera",
+  "cart",
+  "chat",
   "check-circle",
-  "check2-all",
   "check-lg",
+  "check2-all",
   "chevron-down",
   "chevron-left",
   "chevron-right",
   "chevron-up",
   "clock-history",
+  "credit-card",
   "dash-lg",
   "exclamation-circle",
   "exclamation-triangle",
   "eye",
   "eye-slash",
+  "geo-alt",
+  "heart",
   "image",
   "info-circle",
   "paperclip",
   "plus-lg",
+  "receipt",
   "search",
   "star",
   "star-fill",

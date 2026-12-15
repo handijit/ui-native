@@ -91,6 +91,7 @@ const EXPECTED_EXPORTS = [
   "matchesSearch",
   "normalizeSearchTerm",
   // --- end 0.4.0 ---
+  // 0.5.0 adds props and icon names, no exports.
 ];
 
 it("exports exactly the public API", () => {

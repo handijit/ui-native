@@ -5,6 +5,22 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
+### Added
+
+- `Checkbox` `isLabelHidden` (the name `Field` uses): no text beside the box, the label stays its
+  accessible name; a box-only checkbox keeps a 44-point square target. For a selection whose row
+  already names it (a cart line).
+- Built-in icons for empty states: `cart`, `box`, `heart`, `bell`, `chat`, `geoAlt`, `creditCard`,
+  `receipt` (Bootstrap Icons).
+
+### Changed
+
+- The `build/index.mjs` gzip budget is 48 kB (was 40 kB). Metro does not tree-shake, so splitting
+  parts into subpath entries while the root still exports them would not shrink what an app loads;
+  the reasoning is in `scripts/report-size.mjs`.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added

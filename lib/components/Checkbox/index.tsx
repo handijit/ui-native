@@ -25,6 +25,11 @@ export type CheckboxProps = {
   /** The text beside the box; also its accessible name, the whole sentence with any link. */
   label: string;
   /**
+   * Draws no label but keeps it as the accessible name: a box whose row already says what it
+   * selects (a cart line). The target stays 44 points; a hint or error is still drawn.
+   */
+  isLabelHidden?: boolean;
+  /**
    * Draws part of the label as a link. A tap on it opens the link; a tap anywhere else toggles the
    * box. Screen readers read the whole sentence and offer the link as a separate action.
    */
@@ -45,6 +50,7 @@ export type CheckboxProps = {
 /** A single flag with its label; the whole row is the 44-point target. */
 export const Checkbox = ({
   label,
+  isLabelHidden = false,
   labelLink,
   isChecked,
   onChange,
@@ -60,6 +66,7 @@ export const Checkbox = ({
   const styles = createStyles(theme);
   const isOn = isChecked || isIndeterminate;
   const parts = labelLink ? splitLink(label, labelLink.text) : undefined;
+  const isBoxOnly = isLabelHidden && !hint && !error;
   return (
     <Pressable
       role="checkbox"
@@ -88,7 +95,7 @@ export const Checkbox = ({
           : undefined
       }
       testID={testID}
-      style={[styles.row, style]}
+      style={[styles.row, isBoxOnly && styles.boxOnly, style]}
     >
       <View
         style={[
@@ -119,28 +126,30 @@ export const Checkbox = ({
           />
         ) : null}
       </View>
-      <ChoiceText
-        label={
-          parts && labelLink ? (
-            <>
-              {parts.before}
-              <TextLink
-                variant="inline"
-                onPress={() => labelLink.onPress()}
-                testID={testID ? `${testID}-link` : undefined}
-              >
-                {labelLink.text}
-              </TextLink>
-              {parts.after}
-            </>
-          ) : (
-            label
-          )
-        }
-        hint={hint}
-        error={error}
-        isDisabled={isDisabled}
-      />
+      {isBoxOnly ? null : (
+        <ChoiceText
+          label={
+            isLabelHidden ? undefined : parts && labelLink ? (
+              <>
+                {parts.before}
+                <TextLink
+                  variant="inline"
+                  onPress={() => labelLink.onPress()}
+                  testID={testID ? `${testID}-link` : undefined}
+                >
+                  {labelLink.text}
+                </TextLink>
+                {parts.after}
+              </>
+            ) : (
+              label
+            )
+          }
+          hint={hint}
+          error={error}
+          isDisabled={isDisabled}
+        />
+      )}
     </Pressable>
   );
 };
@@ -163,8 +172,8 @@ export const splitLink = (
 };
 
 type ChoiceTextProps = {
-  /** A string, or the label's runs with an inline link. */
-  label: ReactNode;
+  /** A string, or the label's runs with an inline link; none when the label is hidden. */
+  label?: ReactNode;
   hint?: string;
   error?: string;
   isDisabled?: boolean;
@@ -181,7 +190,9 @@ export const ChoiceText = ({
   const styles = createStyles(theme);
   return (
     <View style={styles.text}>
-      <Text color={isDisabled ? "textDisabled" : "text"}>{label}</Text>
+      {label === undefined ? null : (
+        <Text color={isDisabled ? "textDisabled" : "text"}>{label}</Text>
+      )}
       {hint ? (
         <Text variant="small" color={isDisabled ? "textDisabled" : "text2"}>
           {hint}

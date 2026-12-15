@@ -12,6 +12,12 @@ const createStyles = (theme: Theme) =>
       minHeight: theme.control.md,
       paddingVertical: theme.space[2] + 1,
     },
+    // Only the box is drawn: it centres in a 44-point square target.
+    boxOnly: {
+      minWidth: theme.control.md,
+      alignItems: "center",
+      justifyContent: "center",
+    },
     box: {
       width: 22,
       height: 22,
