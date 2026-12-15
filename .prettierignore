@@ -1,0 +1,5 @@
+build/
+coverage/
+package-lock.json
+lib/theme/tokens.generated.ts
+lib/icons/paths.generated.ts

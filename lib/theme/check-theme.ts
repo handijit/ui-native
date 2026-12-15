@@ -1,0 +1,43 @@
+import { contrast } from "../helpers/contrast.helper";
+import type { ColorRole, Theme } from "../types/theme";
+
+/** A text and background pair the components draw, with the WCAG AA minimum it must meet. */
+const PAIRS: ReadonlyArray<readonly [ColorRole, ColorRole, number]> = [
+  ["text", "bgPage", 4.5],
+  ["text", "bgSurface", 4.5],
+  ["text2", "bgSurface", 4.5],
+  ["text3", "bgSurface", 4.5],
+  ["onPrimary", "primary", 4.5],
+  ["primaryText", "bgSurface", 4.5],
+  ["primaryText", "primarySoft", 4.5],
+  ["onAccent", "accent", 4.5],
+  ["accentText", "accentSoft", 4.5],
+  ["dangerFg", "dangerBg", 4.5],
+  ["dangerOnSolid", "dangerSolid", 4.5],
+  ["successFg", "successBg", 4.5],
+  ["successOnSolid", "successSolid", 4.5],
+  ["warningFg", "warningBg", 4.5],
+  ["warningOnSolid", "warningSolid", 4.5],
+  ["infoFg", "infoBg", 4.5],
+  ["infoOnSolid", "infoSolid", 4.5],
+  ["neutralFg", "neutralBg", 4.5],
+  ["borderControl", "bgSurface", 3],
+  ["focus", "bgSurface", 3],
+];
+
+export type ContrastProblem = {
+  foreground: ColorRole;
+  background: ColorRole;
+  ratio: number;
+  minimum: number;
+};
+
+/**
+ * The colour pairs of a theme that miss WCAG AA. An app with a brand calls it in a test for both
+ * schemes, so a brand colour that fails is caught before a screen ships.
+ */
+export const checkTheme = (theme: Theme): ContrastProblem[] =>
+  PAIRS.flatMap(([foreground, background, minimum]) => {
+    const ratio = contrast(theme.color[foreground], theme.color[background]);
+    return ratio < minimum ? [{ foreground, background, ratio, minimum }] : [];
+  });
