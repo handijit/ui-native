@@ -5,6 +5,30 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- `tabLabel` typography role (the `caption` style until a brand sets it) and `BottomTabBar`
+  `labelVariant`: a brand gives the tab bar a 10-point label with
+  `type: { tabLabel: { fontSize: 10, lineHeight: 12 } }`; large text still grows it up to the size a
+  `caption` label grows to.
+- `BottomTabBar` items: `longPressActionLabel` (the action's name) and `longPressHint` (read after
+  the tab's name). `longPressLabel` is deprecated and still fills either one left unset.
+- `IconButton` `selectedStyle`: `fill` (default, the soft background) or `icon` (only the icon
+  changes).
+- `BottomSheet` `description` and `headerAlign: "start" | "center"`.
+- `Checkbox` `labelLink` (`CheckboxLabelLink`): words of the label drawn as a link, opened by a tap
+  on them or by a separate screen-reader action, while the whole sentence stays the name.
+- Typed brand marks: `Brand<M>` and `Theme<M>`, inferred by `createTheme` from a brand declared with
+  `satisfies Brand`, and `useMarks(BRAND.marks)`.
+- Labels `longPressAction`, `openLink`.
+
+### Changed
+
+- A tab's long-press action without a label is named "Diğer seçenekler" (`labels.longPressAction`);
+  it was the hint sentence.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
@@ -49,5 +73,6 @@ of the version being released and uses it as the GitHub Release note.
   `SkeletonText`, `Progress`, `Avatar`, `Dialog`, `ConfirmDialog`, `Menu`, `ChatBubble`,
   `MessageComposer`.
 
+[0.3.0]: https://github.com/handijit/ui-native/releases/tag/v0.3.0
 [0.2.0]: https://github.com/handijit/ui-native/releases/tag/v0.2.0
 [0.1.0]: https://github.com/handijit/ui-native/releases/tag/v0.1.0

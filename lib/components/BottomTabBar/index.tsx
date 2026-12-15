@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useLabels } from "../../labels/LabelsProvider";
 import { useTheme } from "../../theme/ThemeProvider";
+import type { TypeRole } from "../../types/theme";
 import { CountBadge, isBadgeShown } from "../CountBadge";
 import type { CountBadgeTone, CountBadgeVariant } from "../CountBadge";
 import { Text } from "../Text";
@@ -37,7 +38,14 @@ export type BottomTabBarItem = {
   labelLines?: 1 | 2;
   /** A second action on a long press (switch account, open a quick menu). */
   onLongPress?: () => void;
-  /** Names the long-press action for screen readers (default labels.longPressHint). */
+  /** The long-press action's short name in the screen reader's actions ("Kimlik değiştir"). */
+  longPressActionLabel?: string;
+  /** Read after the tab's name: how to reach the long press ("Kimlik değiştirmek için basılı tut"). */
+  longPressHint?: string;
+  /**
+   * @deprecated Since 0.3.0: set `longPressActionLabel` and `longPressHint`. Still used for either
+   * one left unset.
+   */
   longPressLabel?: string;
 };
 
@@ -50,9 +58,18 @@ export type BottomTabBarProps = {
   "aria-label"?: string;
   /** A ring in the surface colour around every badge, so it stands apart from the icon under it. */
   hasBadgeRing?: boolean;
+  /**
+   * The labels' typography role (default `tabLabel`, which is `caption` until a brand sets it). A
+   * small role keeps large text: the label may grow to the size `caption` grows to.
+   */
+  labelVariant?: TypeRole;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 };
+
+/** Large text grows a tab label up to 1.3 times `caption`, and at least 1.3 times its own size. */
+export const labelScale = (size: number, captionSize: number): number =>
+  Math.max(1.3, Math.round(((captionSize * 1.3) / size) * 100) / 100);
 
 /**
  * The bottom tab bar of an app, not tied to a navigator: React Navigation's `tabBar` renders it
@@ -64,6 +81,7 @@ export const BottomTabBar = ({
   onSelect,
   "aria-label": label,
   hasBadgeRing = false,
+  labelVariant = "tabLabel",
   testID,
   style,
 }: BottomTabBarProps): ReactElement => {
@@ -71,6 +89,10 @@ export const BottomTabBar = ({
   const labels = useLabels();
   const styles = createStyles(theme);
   const insets = useSafeAreaInsets();
+  const maxScale = labelScale(
+    theme.type[labelVariant].fontSize,
+    theme.type.caption.fontSize
+  );
   return (
     <View
       role="tablist"
@@ -93,7 +115,12 @@ export const BottomTabBar = ({
               ));
         const name = hasBadge ? `${item.label}, ${badgeName}` : item.label;
         const longPress = item.onLongPress;
-        const longPressName = item.longPressLabel ?? labels.longPressHint;
+        const longPressAction =
+          item.longPressActionLabel ??
+          item.longPressLabel ??
+          labels.longPressAction;
+        const longPressHint =
+          item.longPressHint ?? item.longPressLabel ?? labels.longPressHint;
         return (
           <Pressable
             key={item.key}
@@ -102,10 +129,10 @@ export const BottomTabBar = ({
             aria-label={name}
             onPress={() => onSelect(item.key)}
             onLongPress={longPress}
-            accessibilityHint={longPress ? longPressName : undefined}
+            accessibilityHint={longPress ? longPressHint : undefined}
             accessibilityActions={
               longPress
-                ? [{ name: "longpress", label: longPressName }]
+                ? [{ name: "longpress", label: longPressAction }]
                 : undefined
             }
             onAccessibilityAction={
@@ -147,12 +174,12 @@ export const BottomTabBar = ({
               item.renderLabel(isActive)
             ) : (
               <Text
-                variant="caption"
+                variant={labelVariant}
                 weight={isActive ? "semibold" : "medium"}
                 color={isActive ? "primary" : "text3"}
                 align="center"
                 numberOfLines={item.labelLines ?? 1}
-                maxFontSizeMultiplier={1.3}
+                maxFontSizeMultiplier={maxScale}
               >
                 {item.label}
               </Text>

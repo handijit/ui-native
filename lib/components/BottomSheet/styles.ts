@@ -33,6 +33,9 @@ const createStyles = (theme: Theme) =>
       minHeight: 44,
     },
     title: { flex: 1 },
+    // As wide as the close button, so a centred title sits in the middle of the sheet.
+    balance: { width: 44 },
+    description: { marginBottom: theme.space[2] },
     body: { flexGrow: 0 },
     bodyContent: {
       paddingHorizontal: theme.space[4],

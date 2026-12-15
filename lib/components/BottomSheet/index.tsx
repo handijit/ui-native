@@ -26,6 +26,13 @@ export type BottomSheetProps = {
   /** Close button, backdrop tap, drag down and Android back call it (unless `isDismissible` is false). */
   onClose: () => void;
   title: string;
+  /** A line under the title. */
+  description?: string;
+  /**
+   * `start` (default): the title at the leading edge. `center`: the title and the description in the
+   * middle of the sheet, balanced against the close button.
+   */
+  headerAlign?: "start" | "center";
   /** Scrolls when taller than the sheet (85% of the screen at most). */
   children: ReactNode;
   /** Fixed under the body: the sheet's actions. */
@@ -51,6 +58,8 @@ export const BottomSheet = ({
   isOpen,
   onClose,
   title,
+  description,
+  headerAlign = "start",
   children,
   footer,
   isDismissible = true,
@@ -60,6 +69,7 @@ export const BottomSheet = ({
   const labels = useLabels();
   const styles = createStyles(theme);
   const insets = useSafeAreaInsets();
+  const isCentered = headerAlign === "center";
   const { height } = useWindowDimensions();
   const [progress] = useState(() => new Animated.Value(0));
   const [drag] = useState(() => new Animated.Value(0));
@@ -168,7 +178,15 @@ export const BottomSheet = ({
             <View {...panResponder.panHandlers} style={styles.header}>
               <View style={styles.handle} aria-hidden />
               <View style={styles.titleRow}>
-                <Text variant="title4" role="heading" style={styles.title}>
+                {isCentered && isDismissible ? (
+                  <View style={styles.balance} aria-hidden />
+                ) : null}
+                <Text
+                  variant="title4"
+                  role="heading"
+                  align={isCentered ? "center" : undefined}
+                  style={styles.title}
+                >
                   {title}
                 </Text>
                 {isDismissible ? (
@@ -179,6 +197,16 @@ export const BottomSheet = ({
                   />
                 ) : null}
               </View>
+              {description ? (
+                <Text
+                  variant="small"
+                  color="text2"
+                  align={isCentered ? "center" : undefined}
+                  style={styles.description}
+                >
+                  {description}
+                </Text>
+              ) : null}
             </View>
             <ScrollView
               style={styles.body}

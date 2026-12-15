@@ -30,6 +30,11 @@ export type IconButtonProps = {
    * draws its icon in `primaryText` on `primarySoft`. Leave unset for a plain button.
    */
   isSelected?: boolean;
+  /**
+   * How a selected `ghost` toggle shows it: `fill` (default) adds the `primarySoft` background,
+   * `icon` keeps the background clear and changes only the icon (its glyph and `primaryText`).
+   */
+  selectedStyle?: "fill" | "icon";
   testID?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -52,6 +57,7 @@ export const IconButton = ({
   size = 44,
   color,
   isSelected,
+  selectedStyle = "fill",
   testID,
   style,
 }: IconButtonProps): ReactElement => {
@@ -82,7 +88,7 @@ export const IconButton = ({
           backgroundColor:
             pressed && !isDisabled
               ? theme.color[colors.pressed]
-              : isSelectedGhost
+              : isSelectedGhost && selectedStyle === "fill"
                 ? theme.color.primarySoft
                 : colors.background === "transparent" ||
                     (variant === "ghost" && !isDisabled)

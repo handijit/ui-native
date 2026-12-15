@@ -82,6 +82,9 @@ const EXPECTED_EXPORTS = [
   "Price",
   "formatPrice",
   // --- end 0.2.0 ---
+  // --- 0.3.0 ---
+  "useMarks",
+  // --- end 0.3.0 ---
 ];
 
 it("exports exactly the public API", () => {

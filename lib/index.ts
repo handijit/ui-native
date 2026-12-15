@@ -1,6 +1,6 @@
 // @handijitcom/ui-native: the public API. No logic here; this list is the package's contract
 // (__tests__/public-api.test.ts holds it).
-export { ThemeProvider, useTheme } from "./theme/ThemeProvider";
+export { ThemeProvider, useMarks, useTheme } from "./theme/ThemeProvider";
 export type { ThemeProviderProps } from "./theme/ThemeProvider";
 export { createTheme } from "./theme/create-theme";
 export { checkTheme } from "./theme/check-theme";
@@ -44,7 +44,7 @@ export type { MoneyInputProps } from "./components/MoneyInput";
 export { SearchField } from "./components/SearchField";
 export type { SearchFieldProps } from "./components/SearchField";
 export { Checkbox } from "./components/Checkbox";
-export type { CheckboxProps } from "./components/Checkbox";
+export type { CheckboxLabelLink, CheckboxProps } from "./components/Checkbox";
 export { Switch } from "./components/Switch";
 export type { SwitchProps } from "./components/Switch";
 export { Radio } from "./components/Radio";

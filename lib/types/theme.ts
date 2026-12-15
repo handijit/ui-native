@@ -10,8 +10,13 @@ export type ColorRole = Camel<
   keyof (typeof TOKENS)["themes"]["light"] & string
 >;
 
-/** A typography role, e.g. `body`, `title4`, `caption`. */
-export type TypeRole = Camel<keyof (typeof TOKENS)["typography"] & string>;
+/**
+ * A typography role: one of the design scale (`body`, `title4`, `caption`…) or a native role.
+ * `tabLabel` is the bottom tab bar's label: the `caption` style unless a brand sets it (a 10-point
+ * label is `type: { tabLabel: { fontSize: 10, lineHeight: 12 } }`).
+ */
+export type TypeRole =
+  Camel<keyof (typeof TOKENS)["typography"] & string> | "tabLabel";
 
 /** A spacing step: `space[4]` is 16. */
 export type SpaceStep = keyof (typeof TOKENS)["spacing"];
@@ -59,8 +64,11 @@ export type ControlSizes = {
   lg: number;
 };
 
-/** Everything a component reads to draw itself. */
-export type Theme = {
+/**
+ * Everything a component reads to draw itself. `M` names the brand's marks; `createTheme` infers it
+ * from a brand declared with `satisfies Brand`, and `useMarks` gives app code the same typing.
+ */
+export type Theme<M extends string = string> = {
   scheme: ColorScheme;
   color: Record<ColorRole, string>;
   font: { body: FontFace; display: FontFace };
@@ -74,7 +82,7 @@ export type Theme = {
    * The brand's own mark colours for this scheme (a logo's orange, an illustration's green): not
    * roles, so no component draws them and `checkTheme` does not check them. Empty without a brand.
    */
-  marks: Readonly<Record<string, string>>;
+  marks: Readonly<Record<M, string>>;
 };
 
 /** A brand mark colour in both schemes. */
@@ -82,9 +90,9 @@ export type BrandMark = { light: string; dark: string };
 
 /**
  * A brand on top of the Han Dijit defaults: colour roles per scheme, fonts, radii, control sizes and
- * typography. Anything left out keeps the default.
+ * typography. Anything left out keeps the default. `M` names the marks (any string by default).
  */
-export type Brand = {
+export type Brand<M extends string = string> = {
   light?: Partial<Record<ColorRole, string>>;
   dark?: Partial<Record<ColorRole, string>>;
   font?: { body?: FontFace; display?: FontFace };
@@ -95,5 +103,5 @@ export type Brand = {
    * Extra brand colours that are not semantic roles (logo, illustration), resolved per scheme into
    * `theme.marks`. Never use one for text or a control: those take roles, which `checkTheme` checks.
    */
-  marks?: Readonly<Record<string, BrandMark>>;
+  marks?: Readonly<Record<M, BrandMark>>;
 };

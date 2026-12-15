@@ -3,8 +3,8 @@ import { createContext, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useColorScheme } from "react-native";
 
-import type { Brand, SchemePreference, Theme } from "../types/theme";
-import { createTheme } from "./create-theme";
+import type { Brand, BrandMark, SchemePreference, Theme } from "../types/theme";
+import { createTheme, resolveMarks } from "./create-theme";
 
 const ThemeContext = createContext<Theme | null>(null);
 
@@ -35,3 +35,15 @@ export const ThemeProvider = ({
 export const useTheme = (): Theme => useContext(ThemeContext) ?? DEFAULT_THEME;
 
 const DEFAULT_THEME = createTheme("light");
+
+/**
+ * The brand's marks in the current scheme, typed by their names: pass the marks of a brand declared
+ * with `satisfies Brand` (`useMarks(BRAND.marks).logoOrange` is a `string`, a mistyped name does not
+ * compile). Keep the object stable (module constant).
+ */
+export const useMarks = <M extends string>(
+  marks: Readonly<Record<M, BrandMark>>
+): Readonly<Record<M, string>> => {
+  const { scheme } = useTheme();
+  return useMemo(() => resolveMarks(marks, scheme), [marks, scheme]);
+};

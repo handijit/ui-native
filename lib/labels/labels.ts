@@ -59,6 +59,10 @@ export const DEFAULT_LABELS = {
   oldPrice: "eski fiyat",
   discountOff: (percent: number) => `%${percent} indirim`,
   // --- end 0.2.0 ---
+  // --- 0.3.0 ---
+  longPressAction: "Diğer seçenekler",
+  openLink: (name: string) => `Aç: ${name}`,
+  // --- end 0.3.0 ---
 } as const;
 
 export type Labels = {

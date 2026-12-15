@@ -1,5 +1,6 @@
 import type {
   Brand,
+  BrandMark,
   ColorRole,
   ColorScheme,
   FontWeightName,
@@ -40,8 +41,8 @@ const colors = (scheme: ColorScheme): Record<ColorRole, string> =>
     ])
   ) as Record<ColorRole, string>;
 
-const typography = (): Record<TypeRole, TypeStyle> =>
-  Object.fromEntries(
+const typography = (): Record<TypeRole, TypeStyle> => {
+  const scale = Object.fromEntries(
     Object.entries(TOKENS.typography).map(([name, role]) => [
       camel(name),
       {
@@ -53,7 +54,21 @@ const typography = (): Record<TypeRole, TypeStyle> =>
         letterSpacing: Math.round(role.size * role.letterSpacing * 100) / 100,
       },
     ])
-  ) as Record<TypeRole, TypeStyle>;
+  ) as Record<Exclude<TypeRole, "tabLabel">, TypeStyle>;
+  // Native roles start from a role of the scale, so they look the same until a brand sets them.
+  return { ...scale, tabLabel: { ...scale.caption } };
+};
+
+/** The brand's marks in one scheme. */
+export const resolveMarks = <M extends string>(
+  marks: Readonly<Record<M, BrandMark>> | undefined,
+  scheme: ColorScheme
+): Readonly<Record<M, string>> =>
+  Object.fromEntries(
+    Object.entries<BrandMark>(marks ?? ({} as Record<M, BrandMark>)).map(
+      ([name, mark]) => [name, mark[scheme]]
+    )
+  ) as Record<M, string>;
 
 const overlay = <T extends object>(
   base: T,
@@ -72,7 +87,10 @@ const overlay = <T extends object>(
  * The theme for a colour scheme: the Han Dijit tokens of @handijitcom/ui/design, with the brand's
  * values laid over them. Pure; the provider memoises it per scheme and brand.
  */
-export const createTheme = (scheme: ColorScheme, brand?: Brand): Theme => {
+export const createTheme = <M extends string = string>(
+  scheme: ColorScheme,
+  brand?: Brand<M>
+): Theme<M> => {
   const type = typography();
   for (const [role, style] of Object.entries(brand?.type ?? {})) {
     const key = role as TypeRole;
@@ -90,11 +108,6 @@ export const createTheme = (scheme: ColorScheme, brand?: Brand): Theme => {
     radius: overlay({ ...TOKENS.radii }, brand?.radius),
     control: overlay({ sm: 36, md: 44, lg: 48 }, brand?.control),
     motion: { ...TOKENS.motion.duration },
-    marks: Object.fromEntries(
-      Object.entries(brand?.marks ?? {}).map(([name, mark]) => [
-        name,
-        mark[scheme],
-      ])
-    ),
+    marks: resolveMarks(brand?.marks, scheme),
   };
 };
