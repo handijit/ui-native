@@ -1,9 +1,11 @@
+import { useState } from "react";
 import type { ReactElement } from "react";
 import { Pressable } from "react-native";
 import type { GestureResponderEvent, StyleProp, ViewStyle } from "react-native";
 
 import { Icon } from "../../icons/Icon";
 import { useTheme } from "../../theme/ThemeProvider";
+import type { ColorRole } from "../../types/theme";
 import { Text } from "../Text";
 import createStyles from "./styles";
 
@@ -18,6 +20,10 @@ export type TextLinkProps = {
   variant?: "standalone" | "inline";
   /** A chevron after a standalone link. */
   hasArrow?: boolean;
+  /**
+   * `brand` (default): the `link` colour role, `linkHover` while pressed (both `primaryText` until a
+   * brand sets them). `muted`: `text2`.
+   */
   tone?: "brand" | "muted";
   size?: "sm" | "md";
   "aria-label"?: string;
@@ -40,7 +46,13 @@ export const TextLink = ({
 }: TextLinkProps): ReactElement => {
   const theme = useTheme();
   const styles = createStyles(theme);
-  const color = tone === "brand" ? "primaryText" : "text2";
+  const [isPressed, setIsPressed] = useState(false);
+  const color: ColorRole =
+    tone === "muted" ? "text2" : isPressed ? "linkHover" : "link";
+  const pressEvents = {
+    onPressIn: () => setIsPressed(true),
+    onPressOut: () => setIsPressed(false),
+  };
   const type = size === "sm" ? "small" : "body";
   if (variant === "inline") {
     return (
@@ -48,6 +60,7 @@ export const TextLink = ({
         role="link"
         aria-label={label}
         onPress={onPress}
+        {...pressEvents}
         testID={testID}
         variant={type}
         weight="medium"
@@ -63,6 +76,7 @@ export const TextLink = ({
       role="link"
       aria-label={label ?? children}
       onPress={onPress}
+      {...pressEvents}
       testID={testID}
       style={({ pressed }) => [
         styles.standalone,

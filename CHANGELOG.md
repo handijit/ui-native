@@ -5,6 +5,23 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
+What the Hayrat Dolap app found missing.
+
+### Added
+
+- Colour roles `link` and `linkHover`, the web's `link` / `link-hover` (tokens of
+  `@handijitcom/ui` 4.6.0). Both equal `primaryText` in each scheme, so nothing looks different until
+  a brand sets them. `TextLink` (`tone="brand"`) and a `Checkbox` `labelLink` draw with `link`, and
+  with `linkHover` while pressed. `checkTheme` checks both as text on `bgPage`, `bgSurface` and
+  `bgRaised`.
+- `Badge` `color`: a fill that comes as data (a club package's `#rrggbb`, `#rgb` also taken). The
+  word takes whichever of `text`, `bgSurface`, `onPrimary` reads best on it, at least 4.5:1; an
+  invalid colour, or one no role reads on, draws the badge from `tone` and `variant` (neutral by
+  default).
+- `Badge` `shape`: `rounded` (default) or `pill`, the capsule of a member label.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added
@@ -112,6 +129,8 @@ of the version being released and uses it as the GitHub Release note.
   `SkeletonText`, `Progress`, `Avatar`, `Dialog`, `ConfirmDialog`, `Menu`, `ChatBubble`,
   `MessageComposer`.
 
+[0.6.0]: https://github.com/handijit/ui-native/releases/tag/v0.6.0
+[0.5.0]: https://github.com/handijit/ui-native/releases/tag/v0.5.0
 [0.4.0]: https://github.com/handijit/ui-native/releases/tag/v0.4.0
 [0.3.0]: https://github.com/handijit/ui-native/releases/tag/v0.3.0
 [0.2.0]: https://github.com/handijit/ui-native/releases/tag/v0.2.0

@@ -15,6 +15,7 @@ const createStyles = (theme: Theme) =>
       borderRadius: theme.radius.xs,
       borderWidth: 1,
     },
+    pill: { borderRadius: theme.radius.pill },
   });
 
 export default createStyles;

@@ -23,3 +23,36 @@ export const contrast = (first: string, second: string): number => {
   ) as [number, number];
   return Math.round(((light + 0.05) / (dark + 0.05)) * 100) / 100;
 };
+
+const HEX_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+/**
+ * A colour that arrives as data (an API's `#rrggbb`), normalised to lowercase `#rrggbb`; `#rgb` is
+ * expanded. Anything else, a name or `rgb()` included, is `undefined`: no colour is guessed.
+ */
+export const parseHexColor = (value: unknown): string | undefined => {
+  if (typeof value !== "string") return undefined;
+  const match = HEX_COLOR.exec(value.trim());
+  if (!match?.[1]) return undefined;
+  const digits = match[1].toLowerCase();
+  return digits.length === 3
+    ? `#${digits.replace(/./g, (d) => d + d)}`
+    : `#${digits}`;
+};
+
+/**
+ * The candidate whose colour reads best on `background`, when it reaches `minimum` (WCAG AA text,
+ * 4.5:1, by default); `undefined` when none does. The first candidate wins a tie.
+ */
+export const readableOn = <K extends string>(
+  background: string,
+  candidates: ReadonlyArray<readonly [K, string]>,
+  minimum = 4.5
+): K | undefined => {
+  let best: { key: K; ratio: number } | undefined;
+  for (const [key, value] of candidates) {
+    const ratio = contrast(background, value);
+    if (!best || ratio > best.ratio) best = { key, ratio };
+  }
+  return best && best.ratio >= minimum ? best.key : undefined;
+};

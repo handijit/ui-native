@@ -76,6 +76,11 @@ expect(checkTheme(createTheme("dark", BRAND))).toEqual([]);
 
 `checkTheme` lists every text and background pair the components draw that misses WCAG AA.
 
+Links (`TextLink`, a `Checkbox` `labelLink`) draw with the `link` role and `linkHover` while
+pressed, the web's `link` / `link-hover`. Both equal `primaryText` until a brand sets them, so a
+brand can colour its links apart from its primary: `light: { link: "#11623a", linkHover: "#0b4428" }`.
+`checkTheme` checks both on `bgPage`, `bgSurface` and `bgRaised`.
+
 ### Brand marks
 
 Colours of the brand that are not roles (the logo's orange, an illustration's green) go in
@@ -116,7 +121,7 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 | `Button`        | `variant`: `primary` · `accent` · `secondary` · `outline` · `soft` · `ghost` · `danger`; `size`: `small` 36 · `medium` 44 · `large` 48 (theme `control`); `isDisabled` with `disabledReason`, `isLoading`, `isFullWidth`, `iconStart`, `iconEnd`                         |
 | `IconButton`    | `renderIcon(color, isSelected)`, required `aria-label`; `variant`: `ghost` · `secondary` · `outline` · `solid` · `accent` · `danger`; `isSelected` makes it a toggle (like, save), announced as selected; `selectedStyle`: `fill` (soft background) · `icon` (icon only) |
 | `PressableArea` | any content (a logo, a custom row) as one element: required `aria-label`, `onPress`, `onLongPress`, `role` (`button`), `isDisabled`, `isSelected`; fades while pressed; a 44-point target however small the content                                                      |
-| `TextLink`      | `onPress`, `variant`: `standalone` (44 pt) · `inline`, `hasArrow`, `tone`, `size`                                                                                                                                                                                        |
+| `TextLink`      | `onPress`, `variant`: `standalone` (44 pt) · `inline`, `hasArrow`, `tone` (`brand`: `link` role · `muted`), `size`                                                                                                                                                       |
 | `Spinner`       | `size`, `color`, `aria-label`                                                                                                                                                                                                                                            |
 | `Icon`          | the built-in Bootstrap Icons the components use                                                                                                                                                                                                                          |
 
@@ -170,7 +175,7 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 
 | Component                   | Notes                                                                                                                                                                                                                                  |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Badge` / `StatusBadge`     | `tone` (status roles; `Badge` also `primary` · `accent`), `variant`: `soft` · `solid` · `outline`                                                                                                                                      |
+| `Badge` / `StatusBadge`     | `tone` (status roles; `Badge` also `primary` · `accent`), `variant`: `soft` · `solid` · `outline`; `Badge` also `color` (a `#rrggbb` fill from data, its text an AA theme role; invalid → `tone`), `shape`: `rounded` · `pill`         |
 | `CountBadge`                | `count`, `max` (99+), `tone`: `danger` · `primary` · `accent` · `neutral`, `variant`: `count` · `dot`, `hasRing`, `isDecorative`; nothing at 0                                                                                         |
 | `Price`                     | `amountKurus`, `originalKurus` (struck, read "eski fiyat"), `discountPercent` (a fraction shows one decimal: "%23,4"), `discountTone` (`success`), `currency` ("TL"), `size`: `sm` · `md` · `lg` · `xl`; `formatPrice(kurus)` for text |
 | `StatusDot`                 | `tone`, `label` (always shown)                                                                                                                                                                                                         |
