@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useLabels } from "../../labels/LabelsProvider";
 import { useTheme } from "../../theme/ThemeProvider";
-import { CountBadge } from "../CountBadge";
+import { CountBadge, isBadgeShown } from "../CountBadge";
+import type { CountBadgeTone, CountBadgeVariant } from "../CountBadge";
 import { Text } from "../Text";
 import createStyles from "./styles";
 
@@ -16,8 +17,28 @@ export type BottomTabBarItem = {
   renderIcon: (color: string, isActive: boolean) => ReactNode;
   /** A count bubble on the icon (unread messages, cart items); none at zero. */
   badge?: number;
+  /**
+   * The badge's colour (default `danger`). Red only for a problem (TASARIM §7): unread messages
+   * or cart items take `primary` or `accent`.
+   */
+  badgeTone?: CountBadgeTone;
+  /** `dot` marks "something new" without a number; it shows while `badge` is unset or above zero. */
+  badgeVariant?: CountBadgeVariant;
+  /** What the badge says to screen readers, after the tab's name (default "3 yeni", a dot "yeni"). */
+  badgeLabel?: string;
   /** Draws the label itself (a multicolour brand word); the `label` still names the tab. */
   renderLabel?: (isActive: boolean) => ReactNode;
+  /**
+   * The tab's share of the bar's width (flex, default 1): give a long label ("Projeler /
+   * Kanallar") 1.5 so it does not crowd its neighbour. The label never shrinks below the type scale.
+   */
+  weight?: number;
+  /** Lines the label may take before it ends in "…" (default 1); the full label always names the tab. */
+  labelLines?: 1 | 2;
+  /** A second action on a long press (switch account, open a quick menu). */
+  onLongPress?: () => void;
+  /** Names the long-press action for screen readers (default labels.longPressHint). */
+  longPressLabel?: string;
 };
 
 export type BottomTabBarProps = {
@@ -27,6 +48,8 @@ export type BottomTabBarProps = {
   onSelect: (key: string) => void;
   /** Names the bar for screen readers. */
   "aria-label"?: string;
+  /** A ring in the surface colour around every badge, so it stands apart from the icon under it. */
+  hasBadgeRing?: boolean;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -40,6 +63,7 @@ export const BottomTabBar = ({
   activeKey,
   onSelect,
   "aria-label": label,
+  hasBadgeRing = false,
   testID,
   style,
 }: BottomTabBarProps): ReactElement => {
@@ -57,11 +81,19 @@ export const BottomTabBar = ({
       {items.map((item) => {
         const isActive = item.key === activeKey;
         const color = theme.color[isActive ? "primary" : "text3"];
+        const variant = item.badgeVariant ?? "count";
+        const hasBadge = isBadgeShown(variant, item.badge);
         const badge = item.badge ?? 0;
-        const name =
-          badge > 0
-            ? `${item.label}, ${labels.newCount(badge > 99 ? labels.countOverflow(99) : String(badge))}`
-            : item.label;
+        const badgeName =
+          item.badgeLabel ??
+          (variant === "dot"
+            ? labels.newDot
+            : labels.newCount(
+                badge > 99 ? labels.countOverflow(99) : String(badge)
+              ));
+        const name = hasBadge ? `${item.label}, ${badgeName}` : item.label;
+        const longPress = item.onLongPress;
+        const longPressName = item.longPressLabel ?? labels.longPressHint;
         return (
           <Pressable
             key={item.key}
@@ -69,11 +101,47 @@ export const BottomTabBar = ({
             aria-selected={isActive}
             aria-label={name}
             onPress={() => onSelect(item.key)}
-            style={({ pressed }) => [styles.tab, pressed && styles.pressed]}
+            onLongPress={longPress}
+            accessibilityHint={longPress ? longPressName : undefined}
+            accessibilityActions={
+              longPress
+                ? [{ name: "longpress", label: longPressName }]
+                : undefined
+            }
+            onAccessibilityAction={
+              longPress
+                ? (event) => {
+                    if (event.nativeEvent.actionName === "longpress")
+                      longPress();
+                  }
+                : undefined
+            }
+            style={({ pressed }) => [
+              styles.tab,
+              item.weight !== undefined && { flex: item.weight },
+              pressed && styles.pressed,
+            ]}
           >
             <View style={styles.icon}>
               {item.renderIcon(color, isActive)}
-              <CountBadge count={badge} isDecorative style={styles.badge} />
+              {variant === "dot" ? (
+                <CountBadge
+                  variant="dot"
+                  count={item.badge}
+                  tone={item.badgeTone}
+                  hasRing={hasBadgeRing}
+                  isDecorative
+                  style={styles.dot}
+                />
+              ) : (
+                <CountBadge
+                  count={badge}
+                  tone={item.badgeTone}
+                  hasRing={hasBadgeRing}
+                  isDecorative
+                  style={styles.badge}
+                />
+              )}
             </View>
             {item.renderLabel ? (
               item.renderLabel(isActive)
@@ -82,7 +150,8 @@ export const BottomTabBar = ({
                 variant="caption"
                 weight={isActive ? "semibold" : "medium"}
                 color={isActive ? "primary" : "text3"}
-                numberOfLines={1}
+                align="center"
+                numberOfLines={item.labelLines ?? 1}
                 maxFontSizeMultiplier={1.3}
               >
                 {item.label}

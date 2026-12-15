@@ -19,6 +19,7 @@ const createStyles = (theme: Theme) =>
       minHeight: 52,
       paddingTop: theme.space[2],
       paddingBottom: theme.space[1],
+      paddingHorizontal: theme.space[1],
     },
     pressed: { backgroundColor: theme.color.bgInset },
     icon: {
@@ -28,6 +29,7 @@ const createStyles = (theme: Theme) =>
       justifyContent: "center",
     },
     badge: { position: "absolute", top: -4, left: 16 },
+    dot: { position: "absolute", top: 0, right: 0 },
   });
 
 export default createStyles;

@@ -5,6 +5,33 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- `BottomTabBar` items: `weight` (flex share, for a long label), `labelLines` (1 or 2 before "…"),
+  `badgeTone`, `badgeVariant: "dot"`, `badgeLabel`, `onLongPress` with `longPressLabel` (announced
+  as the hint and a `longpress` accessibility action); the bar's `hasBadgeRing`.
+- `CountBadge`: the `accent` tone, `variant: "dot"` (no number; `aria-label` is what it says),
+  `hasRing` (a ring in the surface colour for a badge on an icon).
+- `Badge`: `primary` and `accent` tones in every variant (`BadgeTone`).
+- `Surface`: a plain tinted area (`tone`, `radius`, `padding`, `hasBorder`) and `SURFACE_TEXT`,
+  the text role that reads on each tone.
+- `Price` from an integer in kuruş, with a struck earlier price read as "eski fiyat" and a discount
+  badge; `formatPrice` ("1.234,56 TL", no `Intl`).
+- `AppBar`: `titleVariant` and `titleWeight`.
+- `IconButton`: `isSelected` for toggles (announced as selected; `renderIcon` receives it).
+- `PressableArea`: any content as one named, pressable element with a 44-point target.
+- `Brand.marks`, resolved per scheme into `theme.marks`, for brand colours that are not roles.
+- Labels `newDot`, `longPressHint`, `oldPrice`, `discountOff`.
+
+### Changed
+
+- `checkTheme` also checks `text` on `bgRaised` and `bgInset`, and `onBrandSurface` on
+  `brandSurface` and `brandSurfaceDeep` (the pairs `Surface` draws).
+- `BottomTabBar` labels are centred and each tab has a 4-point side padding, so neighbouring labels
+  never touch.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
@@ -22,4 +49,5 @@ of the version being released and uses it as the GitHub Release note.
   `SkeletonText`, `Progress`, `Avatar`, `Dialog`, `ConfirmDialog`, `Menu`, `ChatBubble`,
   `MessageComposer`.
 
+[0.2.0]: https://github.com/handijit/ui-native/releases/tag/v0.2.0
 [0.1.0]: https://github.com/handijit/ui-native/releases/tag/v0.1.0

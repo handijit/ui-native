@@ -6,12 +6,21 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "../../icons/Icon";
 import { useLabels } from "../../labels/LabelsProvider";
 import { useTheme } from "../../theme/ThemeProvider";
+import type { FontWeightName, TypeRole } from "../../types/theme";
 import { IconButton } from "../IconButton";
 import { Text } from "../Text";
 import createStyles from "./styles";
 
 export type AppBarProps = {
   title: string;
+  /**
+   * The title's typography role (default `title4`, 18/600). A larger title takes a larger role
+   * (`title3`); a brand reshapes the role itself through `Brand.type` (20/800: `title3: {
+   * fontSize: 20, lineHeight: 26, weight: "extrabold" }`).
+   */
+  titleVariant?: TypeRole;
+  /** Overrides the role's weight. */
+  titleWeight?: FontWeightName;
   /** One line under the title ("3 ürün", the plate of a vehicle). */
   subtitle?: string;
   /** Shows the back button (labels.back); the app pops its navigator here. */
@@ -29,6 +38,8 @@ export type AppBarProps = {
 /** The top bar of a screen: back, title and subtitle, actions; sits below the status bar. */
 export const AppBar = ({
   title,
+  titleVariant = "title4",
+  titleWeight,
   subtitle,
   onBack,
   actions,
@@ -64,7 +75,12 @@ export const AppBar = ({
         <View
           style={[styles.title, !onBack && { paddingLeft: theme.space[2] }]}
         >
-          <Text role="heading" variant="title4" numberOfLines={1}>
+          <Text
+            role="heading"
+            variant={titleVariant}
+            weight={titleWeight}
+            numberOfLines={1}
+          >
             {title}
           </Text>
           {subtitle ? (

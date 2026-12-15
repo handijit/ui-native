@@ -11,8 +11,11 @@ export type IconButtonVariant =
   "ghost" | "secondary" | "outline" | "solid" | "accent" | "danger";
 
 export type IconButtonProps = {
-  /** The icon; receives no colour, so pass `color` from `renderIcon` or a fixed role. */
-  renderIcon: (color: string) => ReactNode;
+  /**
+   * The icon in the colour it receives; a toggle also gets `isSelected` to switch the glyph (a
+   * filled heart, a filled bookmark).
+   */
+  renderIcon: (color: string, isSelected: boolean) => ReactNode;
   /** Required: an icon-only control names itself for screen readers (TASARIM §8). */
   "aria-label": string;
   onPress?: (event: GestureResponderEvent) => void;
@@ -22,6 +25,11 @@ export type IconButtonProps = {
   size?: number;
   /** Overrides the icon colour role of the variant. */
   color?: ColorRole;
+  /**
+   * Makes it a toggle (like, save): announced as selected or not, and a `ghost` toggle that is on
+   * draws its icon in `primaryText` on `primarySoft`. Leave unset for a plain button.
+   */
+  isSelected?: boolean;
   testID?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -43,17 +51,23 @@ export const IconButton = ({
   isDisabled = false,
   size = 44,
   color,
+  isSelected,
   testID,
   style,
 }: IconButtonProps): ReactElement => {
   const theme = useTheme();
   const colors = isDisabled ? DISABLED_COLORS : VARIANTS[variant];
+  const isOn = isSelected === true;
+  const isSelectedGhost = isOn && variant === "ghost" && !isDisabled;
+  const foreground: ColorRole =
+    color ?? (isSelectedGhost ? "primaryText" : colors.foreground);
   const slop = size < 44 ? (44 - size) / 2 : undefined;
   return (
     <Pressable
       role="button"
       aria-label={label}
       aria-disabled={isDisabled}
+      aria-selected={isSelected}
       disabled={isDisabled}
       onPress={onPress}
       hitSlop={slop}
@@ -68,10 +82,12 @@ export const IconButton = ({
           backgroundColor:
             pressed && !isDisabled
               ? theme.color[colors.pressed]
-              : colors.background === "transparent" ||
-                  (variant === "ghost" && !isDisabled)
-                ? "transparent"
-                : theme.color[colors.background],
+              : isSelectedGhost
+                ? theme.color.primarySoft
+                : colors.background === "transparent" ||
+                    (variant === "ghost" && !isDisabled)
+                  ? "transparent"
+                  : theme.color[colors.background],
         },
         colors.border && {
           borderWidth: 1,
@@ -80,7 +96,7 @@ export const IconButton = ({
         style,
       ]}
     >
-      {renderIcon(theme.color[color ?? colors.foreground])}
+      {renderIcon(theme.color[foreground], isOn)}
     </Pressable>
   );
 };

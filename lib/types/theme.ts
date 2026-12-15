@@ -70,7 +70,15 @@ export type Theme = {
   control: ControlSizes;
   /** Durations in milliseconds. */
   motion: { fast: number; base: number; slow: number };
+  /**
+   * The brand's own mark colours for this scheme (a logo's orange, an illustration's green): not
+   * roles, so no component draws them and `checkTheme` does not check them. Empty without a brand.
+   */
+  marks: Readonly<Record<string, string>>;
 };
+
+/** A brand mark colour in both schemes. */
+export type BrandMark = { light: string; dark: string };
 
 /**
  * A brand on top of the Han Dijit defaults: colour roles per scheme, fonts, radii, control sizes and
@@ -83,4 +91,9 @@ export type Brand = {
   radius?: Partial<Record<RadiusName, number>>;
   control?: Partial<ControlSizes>;
   type?: Partial<Record<TypeRole, Partial<TypeStyle>>>;
+  /**
+   * Extra brand colours that are not semantic roles (logo, illustration), resolved per scheme into
+   * `theme.marks`. Never use one for text or a control: those take roles, which `checkTheme` checks.
+   */
+  marks?: Readonly<Record<string, BrandMark>>;
 };

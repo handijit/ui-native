@@ -33,6 +33,18 @@ export const formatKurus = (minor: number, minorDigits = 2): string => {
     : `${sign}${grouped}`;
 };
 
+/** The typographic minus (U+2212), as wide as a digit, as the web `Price` writes it. */
+const MINUS = "\u2212";
+
+/**
+ * An amount for display (TASARIM §9): two decimals, dot thousands, the currency after a space:
+ * `123456` → "1.234,56 TL", `-5` → "−0,05 TL". A fractional input is rounded to whole kuruş.
+ */
+export const formatPrice = (kurus: number, currency = "TL"): string => {
+  const minor = Math.round(kurus);
+  return `${minor < 0 ? MINUS : ""}${formatKurus(Math.abs(minor))} ${currency}`;
+};
+
 /** A minor-unit integer as plain editing text: `123450` → "1234,50". */
 export const formatKurusPlain = (minor: number, minorDigits = 2): string => {
   const { sign, whole, fraction } = split(minor, minorDigits);

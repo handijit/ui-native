@@ -7,3 +7,6 @@ export type Size = "small" | "medium" | "large";
 
 /** Status tones, the TASARIM §7 roles. */
 export type Tone = "info" | "success" | "warning" | "danger" | "neutral";
+
+/** The tones of a `Badge`: the status roles plus the brand's primary and accent. */
+export type BadgeTone = Tone | "primary" | "accent";

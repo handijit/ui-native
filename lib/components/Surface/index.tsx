@@ -1,0 +1,104 @@
+import type { ReactElement, ReactNode } from "react";
+import { View } from "react-native";
+import type { StyleProp, ViewStyle } from "react-native";
+
+import { useTheme } from "../../theme/ThemeProvider";
+import type { ColorRole, RadiusName } from "../../types/theme";
+
+/** The fill of a `Surface`; the text on it takes the role in `SURFACE_TEXT`. */
+export type SurfaceTone =
+  | "page"
+  | "surface"
+  | "raised"
+  | "inset"
+  | "primarySoft"
+  | "accentSoft"
+  | "brand"
+  | "brandDeep";
+
+const FILLS: Record<SurfaceTone, ColorRole> = {
+  page: "bgPage",
+  surface: "bgSurface",
+  raised: "bgRaised",
+  inset: "bgInset",
+  primarySoft: "primarySoft",
+  accentSoft: "accentSoft",
+  brand: "brandSurface",
+  brandDeep: "brandSurfaceDeep",
+};
+
+const BORDERS: Record<SurfaceTone, ColorRole> = {
+  page: "border",
+  surface: "border",
+  raised: "border",
+  inset: "border",
+  primarySoft: "primaryLine",
+  accentSoft: "border",
+  brand: "brandSurfaceDeep",
+  brandDeep: "brandSurfaceDeep",
+};
+
+/**
+ * The text role that reads on each tone (`checkTheme` holds these pairs): pass it to `Text`'s
+ * `color` inside a `brand` surface, where the default `text` would not read.
+ */
+export const SURFACE_TEXT: Readonly<Record<SurfaceTone, ColorRole>> = {
+  page: "text",
+  surface: "text",
+  raised: "text",
+  inset: "text",
+  primarySoft: "primaryText",
+  accentSoft: "accentText",
+  brand: "onBrandSurface",
+  brandDeep: "onBrandSurface",
+};
+
+export type SurfaceProps = {
+  children?: ReactNode;
+  /** The fill (default `surface`). */
+  tone?: SurfaceTone;
+  /** The corner radius (default `none`, a band edge to edge). */
+  radius?: RadiusName | "none";
+  /** The inner padding as a spacing step (default 4, 16 points; 0 for none). */
+  padding?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8;
+  /** A 1-point border in the tone's line colour. */
+  hasBorder?: boolean;
+  testID?: string;
+  /** Layout only (margin, flex, direction). */
+  style?: StyleProp<ViewStyle>;
+};
+
+/**
+ * A plain tinted area with no press behaviour: an identity strip, a coloured band behind a post.
+ * For a pressable area use `PressableArea` or `Card`.
+ */
+export const Surface = ({
+  children,
+  tone = "surface",
+  radius = "none",
+  padding = 4,
+  hasBorder = false,
+  testID,
+  style,
+}: SurfaceProps): ReactElement => {
+  const theme = useTheme();
+  return (
+    <View
+      testID={testID}
+      style={[
+        {
+          backgroundColor: theme.color[FILLS[tone]],
+          borderRadius: radius === "none" ? 0 : theme.radius[radius],
+          padding: theme.space[padding],
+        },
+        hasBorder && {
+          borderWidth: 1,
+          borderColor: theme.color[BORDERS[tone]],
+        },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
+};

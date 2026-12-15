@@ -5,6 +5,8 @@ import type { ColorRole, Theme } from "../types/theme";
 const PAIRS: ReadonlyArray<readonly [ColorRole, ColorRole, number]> = [
   ["text", "bgPage", 4.5],
   ["text", "bgSurface", 4.5],
+  ["text", "bgRaised", 4.5],
+  ["text", "bgInset", 4.5],
   ["text2", "bgSurface", 4.5],
   ["text3", "bgSurface", 4.5],
   ["onPrimary", "primary", 4.5],
@@ -21,6 +23,8 @@ const PAIRS: ReadonlyArray<readonly [ColorRole, ColorRole, number]> = [
   ["infoFg", "infoBg", 4.5],
   ["infoOnSolid", "infoSolid", 4.5],
   ["neutralFg", "neutralBg", 4.5],
+  ["onBrandSurface", "brandSurface", 4.5],
+  ["onBrandSurface", "brandSurfaceDeep", 4.5],
   ["borderControl", "bgSurface", 3],
   ["focus", "bgSurface", 3],
   ["favorite", "bgSurface", 3],
@@ -35,7 +39,8 @@ export type ContrastProblem = {
 
 /**
  * The colour pairs of a theme that miss WCAG AA. An app with a brand calls it in a test for both
- * schemes, so a brand colour that fails is caught before a screen ships.
+ * schemes, so a brand colour that fails is caught before a screen ships. `theme.marks` are not
+ * checked: they are never text.
  */
 export const checkTheme = (theme: Theme): ContrastProblem[] =>
   PAIRS.flatMap(([foreground, background, minimum]) => {

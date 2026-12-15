@@ -75,6 +75,13 @@ const EXPECTED_EXPORTS = [
   "TotalsList",
   "useToast",
   // --- end surfaces and feedback ---
+  // --- 0.2.0 ---
+  "PressableArea",
+  "Surface",
+  "SURFACE_TEXT",
+  "Price",
+  "formatPrice",
+  // --- end 0.2.0 ---
 ];
 
 it("exports exactly the public API", () => {

@@ -76,6 +76,20 @@ expect(checkTheme(createTheme("dark", BRAND))).toEqual([]);
 
 `checkTheme` lists every text and background pair the components draw that misses WCAG AA.
 
+### Brand marks
+
+Colours of the brand that are not roles (the logo's orange, an illustration's green) go in
+`marks`, one value per scheme; components never draw them, and `checkTheme` does not check them,
+so never use one for text or a control.
+
+```ts
+const BRAND: Brand = {
+  marks: { logoOrange: { light: "#ff6000", dark: "#ff8a3d" } },
+};
+
+const { marks } = useTheme(); // marks.logoOrange in the current scheme
+```
+
 ## Components
 
 Wrap the app in `SafeAreaProvider` (from `react-native-safe-area-context`): `AppBar`,
@@ -84,14 +98,15 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 
 ### Basics
 
-| Component    | Notes                                                                                                                                                                                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Text`       | `variant` (typography role), `weight`, `color` (colour role), `align`                                                                                                                                                                            |
-| `Button`     | `variant`: `primary` · `accent` · `secondary` · `outline` · `soft` · `ghost` · `danger`; `size`: `small` 36 · `medium` 44 · `large` 48 (theme `control`); `isDisabled` with `disabledReason`, `isLoading`, `isFullWidth`, `iconStart`, `iconEnd` |
-| `IconButton` | `renderIcon(color)`, required `aria-label`; `variant`: `ghost` · `secondary` · `outline` · `solid` · `accent` · `danger`                                                                                                                         |
-| `TextLink`   | `onPress`, `variant`: `standalone` (44 pt) · `inline`, `hasArrow`, `tone`, `size`                                                                                                                                                                |
-| `Spinner`    | `size`, `color`, `aria-label`                                                                                                                                                                                                                    |
-| `Icon`       | the built-in Bootstrap Icons the components use                                                                                                                                                                                                  |
+| Component       | Notes                                                                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Text`          | `variant` (typography role), `weight`, `color` (colour role), `align`                                                                                                                                                                            |
+| `Button`        | `variant`: `primary` · `accent` · `secondary` · `outline` · `soft` · `ghost` · `danger`; `size`: `small` 36 · `medium` 44 · `large` 48 (theme `control`); `isDisabled` with `disabledReason`, `isLoading`, `isFullWidth`, `iconStart`, `iconEnd` |
+| `IconButton`    | `renderIcon(color, isSelected)`, required `aria-label`; `variant`: `ghost` · `secondary` · `outline` · `solid` · `accent` · `danger`; `isSelected` makes it a toggle (like, save), announced as selected                                         |
+| `PressableArea` | any content (a logo, a custom row) as one element: required `aria-label`, `onPress`, `onLongPress`, `role` (`button`), `isDisabled`, `isSelected`; fades while pressed; a 44-point target however small the content                              |
+| `TextLink`      | `onPress`, `variant`: `standalone` (44 pt) · `inline`, `hasArrow`, `tone`, `size`                                                                                                                                                                |
+| `Spinner`       | `size`, `color`, `aria-label`                                                                                                                                                                                                                    |
+| `Icon`          | the built-in Bootstrap Icons the components use                                                                                                                                                                                                  |
 
 ### Form controls
 
@@ -119,41 +134,54 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 
 ### Surfaces and navigation
 
-| Component                | Notes                                                                                                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `Card`                   | `onPress`, `isSelected`, `isFlush`, `aria-label`                                                                                         |
-| `ListGroup` + `ListItem` | item: `title`, `description`, `renderIcon(color)`, `value`, `trailing`, `hasChevron`, `variant`: `default` · `destructive`, `isDisabled` |
-| `DescriptionList`        | `items` `{ term, description }`, `valueAlign`                                                                                            |
-| `TotalsList`             | `items` `{ term, description, isTotal, isNegative }` (preformatted amounts)                                                              |
-| `SectionHeader`          | `title`, `description`, `action`, `size`                                                                                                 |
-| `Divider`                | `label`                                                                                                                                  |
-| `AppBar`                 | `title`, `subtitle`, `onBack`, `actions`, `hasSafeAreaTop`, `isFlat`                                                                     |
-| `Tabs` / `StatusTabs`    | `items` `{ id, label, count }`, `activeId`, `onChange`, `isScrollable`                                                                   |
-| `BottomTabBar`           | `items` `{ key, label, renderIcon(color, isActive), badge }`, `activeKey`, `onSelect`                                                    |
-| `StickyActionBar`        | `info`, actions as `children`, `hasSafeAreaBottom`                                                                                       |
-| `PageIndicator`          | `count`, `index`, `onChange`                                                                                                             |
-| `Steps`                  | `steps`, `currentIndex`, `variant`: `segmented` · `stepper`                                                                              |
-| `Timeline`               | `events` `{ id, title, time, description, status }`                                                                                      |
-| `Avatar`                 | `name`, `imageUrl` (initials on error), `size`, `shape`, `hasRing`                                                                       |
-| `Menu`                   | `items` `{ id, label, renderIcon, onSelect, isDisabled, isDanger }`, `label`, `align`                                                    |
+| Component                | Notes                                                                                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Card`                   | `onPress`, `isSelected`, `isFlush`, `aria-label`                                                                                                                                            |
+| `ListGroup` + `ListItem` | item: `title`, `description`, `renderIcon(color)`, `value`, `trailing`, `hasChevron`, `variant`: `default` · `destructive`, `isDisabled`                                                    |
+| `DescriptionList`        | `items` `{ term, description }`, `valueAlign`                                                                                                                                               |
+| `TotalsList`             | `items` `{ term, description, isTotal, isNegative }` (preformatted amounts)                                                                                                                 |
+| `SectionHeader`          | `title`, `description`, `action`, `size`                                                                                                                                                    |
+| `Divider`                | `label`                                                                                                                                                                                     |
+| `AppBar`                 | `title`, `titleVariant` (typography role, `title4`), `titleWeight`, `subtitle`, `onBack`, `actions`, `hasSafeAreaTop`, `isFlat`                                                             |
+| `Tabs` / `StatusTabs`    | `items` `{ id, label, count }`, `activeId`, `onChange`, `isScrollable`                                                                                                                      |
+| `BottomTabBar`           | `items` `{ key, label, renderIcon(color, isActive), badge, badgeTone, badgeVariant, badgeLabel, weight, labelLines, onLongPress, longPressLabel }`, `activeKey`, `onSelect`, `hasBadgeRing` |
+| `Surface`                | `tone`: `page` · `surface` · `raised` · `inset` · `primarySoft` · `accentSoft` · `brand` · `brandDeep`; `radius`, `padding`, `hasBorder`; no press; text on it takes `SURFACE_TEXT[tone]`   |
+| `StickyActionBar`        | `info`, actions as `children`, `hasSafeAreaBottom`                                                                                                                                          |
+| `PageIndicator`          | `count`, `index`, `onChange`                                                                                                                                                                |
+| `Steps`                  | `steps`, `currentIndex`, `variant`: `segmented` · `stepper`                                                                                                                                 |
+| `Timeline`               | `events` `{ id, title, time, description, status }`                                                                                                                                         |
+| `Avatar`                 | `name`, `imageUrl` (initials on error), `size`, `shape`, `hasRing`                                                                                                                          |
+| `Menu`                   | `items` `{ id, label, renderIcon, onSelect, isDisabled, isDanger }`, `label`, `align`                                                                                                       |
 
 ### Feedback and overlays
 
-| Component                   | Notes                                                                                              |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `Badge` / `StatusBadge`     | `tone` (status roles), `variant`: `soft` · `solid` · `outline`                                     |
-| `CountBadge`                | `count`, `max` (99+), `tone`, `isDecorative`; nothing at 0                                         |
-| `StatusDot`                 | `tone`, `label` (always shown)                                                                     |
-| `Alert`                     | `tone`: `info` · `success` · `warning` · `danger`, `title`, `action`, `onClose`                    |
-| `ToastHub` + `useToast()`   | `show` · `success` · `error` · `info` · `dismiss` · `clear`; at most 3, 4 s                        |
-| `EmptyState`                | `icon`, `title`, `description`, `action`, `secondaryAction`, `tone`: `empty` · `error` + `onRetry` |
-| `OfflineBanner`             | `message`, `onRetry`                                                                               |
-| `Skeleton` / `SkeletonText` | `width`, `height`, `variant` / `lines`; still under reduced motion                                 |
-| `Progress`                  | `value`, `max`, `label`, `valueText`, `tone`, `size`                                               |
-| `Dialog`                    | `isOpen`, `onClose`, `title`, `description`, `primaryAction`, `footer`, `isDismissable`            |
-| `ConfirmDialog`             | `onConfirm` (spins while its promise runs), `confirmLabel`, `variant: destructive`                 |
-| `ChatBubble`                | `author`: `mine` · `theirs`, `authorName`, `time`, `status`                                        |
-| `MessageComposer`           | `value`, `onChange`, `onSubmit(trimmed)`, `onAttach`, `maxLength`, `isBusy`                        |
+| Component                   | Notes                                                                                                                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Badge` / `StatusBadge`     | `tone` (status roles; `Badge` also `primary` · `accent`), `variant`: `soft` · `solid` · `outline`                                                                                              |
+| `CountBadge`                | `count`, `max` (99+), `tone`: `danger` · `primary` · `accent` · `neutral`, `variant`: `count` · `dot`, `hasRing`, `isDecorative`; nothing at 0                                                 |
+| `Price`                     | `amountKurus`, `originalKurus` (struck, read "eski fiyat"), `discountPercent`, `discountTone` (`success`), `currency` ("TL"), `size`: `sm` · `md` · `lg` · `xl`; `formatPrice(kurus)` for text |
+| `StatusDot`                 | `tone`, `label` (always shown)                                                                                                                                                                 |
+| `Alert`                     | `tone`: `info` · `success` · `warning` · `danger`, `title`, `action`, `onClose`                                                                                                                |
+| `ToastHub` + `useToast()`   | `show` · `success` · `error` · `info` · `dismiss` · `clear`; at most 3, 4 s                                                                                                                    |
+| `EmptyState`                | `icon`, `title`, `description`, `action`, `secondaryAction`, `tone`: `empty` · `error` + `onRetry`                                                                                             |
+| `OfflineBanner`             | `message`, `onRetry`                                                                                                                                                                           |
+| `Skeleton` / `SkeletonText` | `width`, `height`, `variant` / `lines`; still under reduced motion                                                                                                                             |
+| `Progress`                  | `value`, `max`, `label`, `valueText`, `tone`, `size`                                                                                                                                           |
+| `Dialog`                    | `isOpen`, `onClose`, `title`, `description`, `primaryAction`, `footer`, `isDismissable`                                                                                                        |
+| `ConfirmDialog`             | `onConfirm` (spins while its promise runs), `confirmLabel`, `variant: destructive`                                                                                                             |
+| `ChatBubble`                | `author`: `mine` · `theirs`, `authorName`, `time`, `status`                                                                                                                                    |
+| `MessageComposer`           | `value`, `onChange`, `onSubmit(trimmed)`, `onAttach`, `maxLength`, `isBusy`                                                                                                                    |
+
+### Bottom tab bar widths
+
+Tabs share the bar equally. A long label ("Projeler / Kanallar") takes a larger `weight` (1.5)
+rather than shrinking its type: labels keep the `caption` role at any width, end in "…" after
+`labelLines` lines (1, or 2), and the full label always names the tab for screen readers. Weights
+were chosen over sizing by content, which jumps as the badge, the active weight or the text size
+changes.
+
+Badges follow TASARIM §7: red (`danger`, the default) only for a problem. Unread messages and cart
+items take `badgeTone: "primary"` or `"accent"`; `hasBadgeRing` sets them off from the icon.
 
 ## Labels
 

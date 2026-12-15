@@ -90,5 +90,11 @@ export const createTheme = (scheme: ColorScheme, brand?: Brand): Theme => {
     radius: overlay({ ...TOKENS.radii }, brand?.radius),
     control: overlay({ sm: 36, md: 44, lg: 48 }, brand?.control),
     motion: { ...TOKENS.motion.duration },
+    marks: Object.fromEntries(
+      Object.entries(brand?.marks ?? {}).map(([name, mark]) => [
+        name,
+        mark[scheme],
+      ])
+    ),
   };
 };

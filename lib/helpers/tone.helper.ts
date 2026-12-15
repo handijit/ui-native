@@ -1,4 +1,4 @@
-import type { Tone } from "../types/common";
+import type { BadgeTone, Tone } from "../types/common";
 import type { ColorRole } from "../types/theme";
 
 /** The colour roles of a status tone (TASARIM §7): soft fill, its text, its line, and the solid pair. */
@@ -50,5 +50,27 @@ export const TONE_COLORS: Record<Tone, ToneColors> = {
     line: "borderStrong",
     solid: "neutralFg",
     onSolid: "bgSurface",
+  },
+};
+
+/**
+ * The brand tones of a `Badge` (a "Yeni" label, a campaign word): not states, so status components
+ * never take them. Accent has no line role; its outline uses the accent itself.
+ */
+export const BADGE_TONE_COLORS: Record<BadgeTone, ToneColors> = {
+  ...TONE_COLORS,
+  primary: {
+    bg: "primarySoft",
+    fg: "primaryText",
+    line: "primaryLine",
+    solid: "primary",
+    onSolid: "onPrimary",
+  },
+  accent: {
+    bg: "accentSoft",
+    fg: "accentText",
+    line: "accent",
+    solid: "accent",
+    onSolid: "onAccent",
   },
 };

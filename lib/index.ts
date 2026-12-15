@@ -25,6 +25,8 @@ export type {
   IconButtonProps,
   IconButtonVariant,
 } from "./components/IconButton";
+export { PressableArea } from "./components/PressableArea";
+export type { PressableAreaProps } from "./components/PressableArea";
 
 // --- form controls (group A) ---
 export { Field } from "./components/Field";
@@ -120,7 +122,11 @@ export type { BadgeProps, BadgeVariant } from "./components/Badge";
 export { StatusBadge } from "./components/StatusBadge";
 export type { StatusBadgeProps } from "./components/StatusBadge";
 export { CountBadge } from "./components/CountBadge";
-export type { CountBadgeProps, CountBadgeTone } from "./components/CountBadge";
+export type {
+  CountBadgeProps,
+  CountBadgeTone,
+  CountBadgeVariant,
+} from "./components/CountBadge";
 export { StatusDot } from "./components/StatusDot";
 export type { StatusDotProps } from "./components/StatusDot";
 export { Alert } from "./components/Alert";
@@ -163,10 +169,18 @@ export type { MessageComposerProps } from "./components/MessageComposer";
 export { TextLink } from "./components/TextLink";
 export type { TextLinkProps } from "./components/TextLink";
 // --- end surfaces and feedback ---
+// --- 0.2.0 ---
+export { Surface, SURFACE_TEXT } from "./components/Surface";
+export type { SurfaceProps, SurfaceTone } from "./components/Surface";
+export { Price } from "./components/Price";
+export type { PriceProps, PriceSize } from "./components/Price";
+export { formatPrice } from "./helpers/money.helper";
+// --- end 0.2.0 ---
 
-export type { Size, Tone, Variant } from "./types/common";
+export type { BadgeTone, Size, Tone, Variant } from "./types/common";
 export type {
   Brand,
+  BrandMark,
   ColorRole,
   ColorScheme,
   ControlSizes,

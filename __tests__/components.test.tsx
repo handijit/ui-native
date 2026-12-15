@@ -148,7 +148,7 @@ describe("IconButton", () => {
     const button = screen.getByRole("button", { name: "Kapat" });
     await fireEvent.press(button);
     expect(onPress).toHaveBeenCalled();
-    expect(renderIcon).toHaveBeenCalledWith("#091122");
+    expect(renderIcon).toHaveBeenCalledWith("#091122", false);
     expect(button.props.hitSlop).toBe(4);
   });
 
@@ -177,7 +177,7 @@ describe("IconButton", () => {
       />
     );
     expect(screen.getByRole("button", { name: "Sil" })).toBeDisabled();
-    expect(renderIcon).toHaveBeenCalledWith("#a1211b");
+    expect(renderIcon).toHaveBeenCalledWith("#a1211b", false);
   });
 });
 

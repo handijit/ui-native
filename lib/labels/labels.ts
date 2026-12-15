@@ -53,6 +53,12 @@ export const DEFAULT_LABELS = {
   chatRead: "Okundu",
   chatFailed: "Gönderilemedi",
   // --- end surfaces and feedback ---
+  // --- 0.2.0 ---
+  newDot: "yeni",
+  longPressHint: "Diğer seçenekler için basılı tutun",
+  oldPrice: "eski fiyat",
+  discountOff: (percent: number) => `%${percent} indirim`,
+  // --- end 0.2.0 ---
 } as const;
 
 export type Labels = {

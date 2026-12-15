@@ -2,9 +2,9 @@ import type { ReactElement, ReactNode } from "react";
 import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 
-import { TONE_COLORS } from "../../helpers/tone.helper";
+import { BADGE_TONE_COLORS } from "../../helpers/tone.helper";
 import { useTheme } from "../../theme/ThemeProvider";
-import type { Tone } from "../../types/common";
+import type { BadgeTone } from "../../types/common";
 import { Text } from "../Text";
 import createStyles from "./styles";
 
@@ -13,7 +13,8 @@ export type BadgeVariant = "soft" | "solid" | "outline";
 export type BadgeProps = {
   /** The word the badge says; colour never carries the meaning alone. */
   children: string;
-  tone?: Tone;
+  /** A status role (TASARIM §7), or `primary` / `accent` for a brand label that is not a state. */
+  tone?: BadgeTone;
   variant?: BadgeVariant;
   /** An icon before the word, drawn in the colour it receives. */
   renderIcon?: (color: string) => ReactNode;
@@ -21,7 +22,7 @@ export type BadgeProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** A short label in a status tone. For the state of a record use `StatusBadge`. */
+/** A short label in a status or brand tone. For the state of a record use `StatusBadge`. */
 export const Badge = ({
   children,
   tone = "neutral",
@@ -32,7 +33,7 @@ export const Badge = ({
 }: BadgeProps): ReactElement => {
   const theme = useTheme();
   const styles = createStyles(theme);
-  const roles = TONE_COLORS[tone];
+  const roles = BADGE_TONE_COLORS[tone];
   const fg = variant === "solid" ? roles.onSolid : roles.fg;
   const background =
     variant === "solid"
