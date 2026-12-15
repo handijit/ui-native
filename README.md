@@ -122,27 +122,28 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 
 ### Form controls
 
-| Component                | Notes                                                                                                                                                                                                  |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Field`                  | `label`, `children(props)` (`FieldChildProps`), `hint`, `error` (announced), `isRequired`, `isLabelHidden`                                                                                             |
-| `ReadOnlyValue`          | `label`, `value`; read as one element                                                                                                                                                                  |
-| `Input`                  | `type`: `text` · `email` · `tel` · `number`; `iconStart`, `suffix`, `isClearable` + `onClear`, `isDisabled`, `isReadOnly`, `aria-invalid`                                                              |
-| `PasswordInput`          | show/hide button; `showLabel`, `hideLabel`                                                                                                                                                             |
-| `Textarea`               | `rows` (4), `maxLength` + `hasCounter`                                                                                                                                                                 |
-| `MoneyInput`             | `value` in minor units or `null`, `onChange`, `minorDigits` (2), `currency` ("TL"), `max`, `allowNegative`; "1.234,56" at rest                                                                         |
-| `SearchField`            | `query`, `onQueryChange`, `onSubmit(query)`, `label`                                                                                                                                                   |
-| `Checkbox`               | `label`, `labelLink` `{ text, onPress, actionLabel }` (words of the label as a link; a separate screen-reader action), `isChecked`, `onChange(bool)`, `isIndeterminate`, `hint`, `error`, `isDisabled` |
-| `Switch`                 | `label` (always first), `isChecked`, `onChange`, `hint`, `error`, `isDisabled`                                                                                                                         |
-| `RadioGroup` + `Radio`   | group: `label`, `value`, `onChange`, `isDisabled`; radio: `value`, `label`, `hint`, `error`                                                                                                            |
-| `RadioCard`              | `value`, `title`, `description`, `media`; in a `RadioGroup` or alone with `isSelected`                                                                                                                 |
-| `Chip`                   | `icon`, `count`, `isSelected`, `onPress`, `onRemove`, `size`: `sm` · `md`, `shape`: `chip` · `tile`                                                                                                    |
-| `ChipGroup`              | `options`, `label`, single (`value`/`onChange`) or `isMultiple`; `layout`: `wrap` · `scroll` · `grid` (+ `columns`)                                                                                    |
-| `SegmentedControl`       | `options`, `value`, `onChange`, `label`, `isIconOnly`, `isDisabled`                                                                                                                                    |
-| `QuantityStepper`        | `value`, `onChange`, `label`, `min`, `max`, `step`; adjustable for screen readers                                                                                                                      |
-| `Rating` / `RatingInput` | `value` (fractional fill), `max` (5), `count`, `size` / `onChange`, `label`; 44 pt stars                                                                                                               |
-| `OtpInput`               | `value`, `onChange`, `onComplete`, `label`, `length` (6); paste and SMS autofill fill every box                                                                                                        |
-| `BottomSheet`            | `isOpen`, `onClose`, `title`, `description`, `headerAlign`: `start` · `center`, `children`, `footer`, `isDismissible`                                                                                  |
-| `Select`                 | `options`, `value`, `onChange`, `label`, `placeholder`, `icon`, `isDisabled`; opens in a `BottomSheet`                                                                                                 |
+| Component                | Notes                                                                                                                                                                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Field`                  | `label`, `children(props)` (`FieldChildProps`), `hint`, `error` (announced), `isRequired`, `isLabelHidden`                                                                                                                                                       |
+| `ReadOnlyValue`          | `label`, `value`; read as one element                                                                                                                                                                                                                            |
+| `Input`                  | `type`: `text` · `email` · `tel` · `number`; `iconStart`, `suffix`, `isClearable` + `onClear`, `isDisabled`, `isReadOnly`, `aria-invalid`                                                                                                                        |
+| `PasswordInput`          | show/hide button; `showLabel`, `hideLabel`                                                                                                                                                                                                                       |
+| `Textarea`               | `rows` (4), `maxLength` + `hasCounter`                                                                                                                                                                                                                           |
+| `MoneyInput`             | `value` in minor units or `null`, `onChange`, `minorDigits` (2), `currency` ("TL"), `max`, `allowNegative`; "1.234,56" at rest                                                                                                                                   |
+| `SearchField`            | `query`, `onQueryChange`, `onSubmit(query)`, `label`                                                                                                                                                                                                             |
+| `Checkbox`               | `label`, `labelLink` `{ text, onPress, actionLabel }` (words of the label as a link; a separate screen-reader action), `isChecked`, `onChange(bool)`, `isIndeterminate`, `hint`, `error`, `isDisabled`                                                           |
+| `Switch`                 | `label` (always first), `isChecked`, `onChange`, `hint`, `error`, `isDisabled`                                                                                                                                                                                   |
+| `RadioGroup` + `Radio`   | group: `label`, `value`, `onChange`, `isDisabled`; radio: `value`, `label`, `hint`, `error`                                                                                                                                                                      |
+| `RadioCard`              | `value`, `title`, `description`, `media`; in a `RadioGroup` or alone with `isSelected`                                                                                                                                                                           |
+| `Chip`                   | `icon`, `count`, `isSelected`, `onPress`, `onRemove`, `size`: `sm` · `md`, `shape`: `chip` · `tile`                                                                                                                                                              |
+| `ChipGroup`              | `options`, `label`, single (`value`/`onChange`) or `isMultiple`; `layout`: `wrap` · `scroll` · `grid` (+ `columns`)                                                                                                                                              |
+| `SegmentedControl`       | `options`, `value`, `onChange`, `label`, `isIconOnly`, `isDisabled`                                                                                                                                                                                              |
+| `QuantityStepper`        | `value`, `onChange`, `label`, `min`, `max`, `step`; adjustable for screen readers                                                                                                                                                                                |
+| `Rating` / `RatingInput` | `value` (fractional fill), `max` (5), `count`, `size` / `onChange`, `label`; 44 pt stars                                                                                                                                                                         |
+| `OtpInput`               | `value`, `onChange`, `onComplete`, `label`, `length` (6); paste and SMS autofill fill every box                                                                                                                                                                  |
+| `BottomSheet`            | `isOpen`, `onClose`, `title`, `description`, `headerAlign`: `start` · `center`, `toolbar` (fixed above the scrolling body), `children`, `footer`, `isDismissible`; no body, no line above the footer                                                             |
+| `Select`                 | `options`, `value`, `onChange`, `label`, `placeholder`, `icon`, `isDisabled`; opens in a `BottomSheet`                                                                                                                                                           |
+| `Combobox`               | `Select` for long lists (provinces, districts): the same props plus `searchPlaceholder`, `emptyMessage` (`labels.noResults`), option `description`; a search box over the list, Turkish case and marks ignored; announces the result count and the chosen option |
 
 ### Surfaces and navigation
 
@@ -167,22 +168,22 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 
 ### Feedback and overlays
 
-| Component                   | Notes                                                                                                                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Badge` / `StatusBadge`     | `tone` (status roles; `Badge` also `primary` · `accent`), `variant`: `soft` · `solid` · `outline`                                                                                              |
-| `CountBadge`                | `count`, `max` (99+), `tone`: `danger` · `primary` · `accent` · `neutral`, `variant`: `count` · `dot`, `hasRing`, `isDecorative`; nothing at 0                                                 |
-| `Price`                     | `amountKurus`, `originalKurus` (struck, read "eski fiyat"), `discountPercent`, `discountTone` (`success`), `currency` ("TL"), `size`: `sm` · `md` · `lg` · `xl`; `formatPrice(kurus)` for text |
-| `StatusDot`                 | `tone`, `label` (always shown)                                                                                                                                                                 |
-| `Alert`                     | `tone`: `info` · `success` · `warning` · `danger`, `title`, `action`, `onClose`                                                                                                                |
-| `ToastHub` + `useToast()`   | `show` · `success` · `error` · `info` · `dismiss` · `clear`; at most 3, 4 s                                                                                                                    |
-| `EmptyState`                | `icon`, `title`, `description`, `action`, `secondaryAction`, `tone`: `empty` · `error` + `onRetry`                                                                                             |
-| `OfflineBanner`             | `message`, `onRetry`                                                                                                                                                                           |
-| `Skeleton` / `SkeletonText` | `width`, `height`, `variant` / `lines`; still under reduced motion                                                                                                                             |
-| `Progress`                  | `value`, `max`, `label`, `valueText`, `tone`, `size`                                                                                                                                           |
-| `Dialog`                    | `isOpen`, `onClose`, `title`, `description`, `primaryAction`, `footer`, `isDismissable`                                                                                                        |
-| `ConfirmDialog`             | `onConfirm` (spins while its promise runs), `confirmLabel`, `variant: destructive`                                                                                                             |
-| `ChatBubble`                | `author`: `mine` · `theirs`, `authorName`, `time`, `status`                                                                                                                                    |
-| `MessageComposer`           | `value`, `onChange`, `onSubmit(trimmed)`, `onAttach`, `maxLength`, `isBusy`                                                                                                                    |
+| Component                   | Notes                                                                                                                                                                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Badge` / `StatusBadge`     | `tone` (status roles; `Badge` also `primary` · `accent`), `variant`: `soft` · `solid` · `outline`                                                                                                                                      |
+| `CountBadge`                | `count`, `max` (99+), `tone`: `danger` · `primary` · `accent` · `neutral`, `variant`: `count` · `dot`, `hasRing`, `isDecorative`; nothing at 0                                                                                         |
+| `Price`                     | `amountKurus`, `originalKurus` (struck, read "eski fiyat"), `discountPercent` (a fraction shows one decimal: "%23,4"), `discountTone` (`success`), `currency` ("TL"), `size`: `sm` · `md` · `lg` · `xl`; `formatPrice(kurus)` for text |
+| `StatusDot`                 | `tone`, `label` (always shown)                                                                                                                                                                                                         |
+| `Alert`                     | `tone`: `info` · `success` · `warning` · `danger`, `title`, `action`, `onClose`                                                                                                                                                        |
+| `ToastHub` + `useToast()`   | `show` · `success` · `error` · `info` · `dismiss` · `clear`; at most 3, 4 s                                                                                                                                                            |
+| `EmptyState`                | `icon`, `title`, `description`, `action`, `secondaryAction`, `tone`: `empty` · `error` + `onRetry`                                                                                                                                     |
+| `OfflineBanner`             | `message`, `onRetry`                                                                                                                                                                                                                   |
+| `Skeleton` / `SkeletonText` | `width`, `height`, `variant` / `lines`; still under reduced motion                                                                                                                                                                     |
+| `Progress`                  | `value`, `max`, `label`, `valueText`, `tone`: `brand` (= `primary`) · `accent` · `success` · `warning` · `danger`, `size`                                                                                                              |
+| `Dialog`                    | `isOpen`, `onClose`, `title`, `description`, `primaryAction`, `footer`, `isDismissable`                                                                                                                                                |
+| `ConfirmDialog`             | `onConfirm` (spins while its promise runs), `confirmLabel`, `variant: destructive`                                                                                                                                                     |
+| `ChatBubble`                | `author`: `mine` · `theirs`, `authorName`, `time`, `status`                                                                                                                                                                            |
+| `MessageComposer`           | `value`, `onChange`, `onSubmit(trimmed)`, `onAttach`, `maxLength`, `isBusy`                                                                                                                                                            |
 
 ### Bottom tab bar widths
 
@@ -200,8 +201,18 @@ A long press names itself twice: `longPressActionLabel` is the action in the scr
 ("Kimlik değiştir"), `longPressHint` is read after the tab's name ("Kimlik değiştirmek için basılı
 tut"). The 0.2 `longPressLabel` still fills either one left unset.
 
+A custom label (`renderLabel(isActive, { maxFontSizeMultiplier, style })`, a coloured brand word)
+receives the built-in label's large-text limit and resolved style (role, weight, colour); set the
+limit on every `Text` it draws. A one-argument `renderLabel` still works.
+
 Badges follow TASARIM §7: red (`danger`, the default) only for a problem. Unread messages and cart
 items take `badgeTone: "primary"` or `"accent"`; `hasBadgeRing` sets them off from the icon.
+
+## Text helpers
+
+`normalizeSearchTerm` / `matchesSearch` fold Turkish case (İ, I, ı) and marks without `Intl` ("sanliurfa"
+finds "Şanlıurfa"), the keys of the web library's helpers; `Combobox` filters with them.
+`formatDecimal(value, maxFractionDigits = 1)` writes "1.234,5".
 
 ## Labels
 

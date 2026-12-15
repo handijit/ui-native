@@ -1,3 +1,5 @@
+import { formatDecimal } from "../helpers/number.helper";
+
 /**
  * Every string a component shows or announces by itself, in Turkish. An app changes them through
  * `LabelsProvider`; components never hard-code text.
@@ -57,12 +59,16 @@ export const DEFAULT_LABELS = {
   newDot: "yeni",
   longPressHint: "Diğer seçenekler için basılı tutun",
   oldPrice: "eski fiyat",
-  discountOff: (percent: number) => `%${percent} indirim`,
+  discountOff: (percent: number) => `%${formatDecimal(percent)} indirim`,
   // --- end 0.2.0 ---
   // --- 0.3.0 ---
   longPressAction: "Diğer seçenekler",
   openLink: (name: string) => `Aç: ${name}`,
   // --- end 0.3.0 ---
+  // --- 0.4.0 ---
+  noResults: "Eşleşen sonuç yok.",
+  resultCount: (count: number) => `${count} sonuç`,
+  // --- end 0.4.0 ---
 } as const;
 
 export type Labels = {

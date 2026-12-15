@@ -74,6 +74,8 @@ export { BottomSheet } from "./components/BottomSheet";
 export type { BottomSheetProps } from "./components/BottomSheet";
 export { Select } from "./components/Select";
 export type { SelectOption, SelectProps } from "./components/Select";
+export { Combobox } from "./components/Combobox";
+export type { ComboboxOption, ComboboxProps } from "./components/Combobox";
 export type { FieldChildProps } from "./helpers/field.helper";
 // --- end form controls ---
 // --- surfaces and feedback (group B) ---
@@ -103,6 +105,7 @@ export type { StatusTabItem, StatusTabsProps } from "./components/StatusTabs";
 export { BottomTabBar } from "./components/BottomTabBar";
 export type {
   BottomTabBarItem,
+  BottomTabBarLabelProps,
   BottomTabBarProps,
 } from "./components/BottomTabBar";
 export { StickyActionBar } from "./components/StickyActionBar";
@@ -193,3 +196,7 @@ export type {
   TypeRole,
   TypeStyle,
 } from "./types/theme";
+// --- 0.4.0 ---
+export { matchesSearch, normalizeSearchTerm } from "./helpers/search.helper";
+export { formatDecimal } from "./helpers/number.helper";
+// --- end 0.4.0 ---

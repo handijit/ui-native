@@ -1,15 +1,24 @@
 import type { ReactElement, ReactNode } from "react";
 import { Pressable, View } from "react-native";
-import type { StyleProp, ViewStyle } from "react-native";
+import type { StyleProp, TextStyle, ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useLabels } from "../../labels/LabelsProvider";
+import { textStyle } from "../../theme/text-style";
 import { useTheme } from "../../theme/ThemeProvider";
 import type { TypeRole } from "../../types/theme";
 import { CountBadge, isBadgeShown } from "../CountBadge";
 import type { CountBadgeTone, CountBadgeVariant } from "../CountBadge";
 import { Text } from "../Text";
 import createStyles from "./styles";
+
+/** What the bar hands a custom label, so it keeps the built-in label's type and large-text limit. */
+export type BottomTabBarLabelProps = {
+  /** The large-text limit the built-in label takes (see `labelVariant`); set it on every `Text`. */
+  maxFontSizeMultiplier: number;
+  /** The built-in label's resolved style: the role's type, the active weight and colour. */
+  style: TextStyle;
+};
 
 export type BottomTabBarItem = {
   key: string;
@@ -27,8 +36,11 @@ export type BottomTabBarItem = {
   badgeVariant?: CountBadgeVariant;
   /** What the badge says to screen readers, after the tab's name (default "3 yeni", a dot "yeni"). */
   badgeLabel?: string;
-  /** Draws the label itself (a multicolour brand word); the `label` still names the tab. */
-  renderLabel?: (isActive: boolean) => ReactNode;
+  /**
+   * Draws the label itself (a multicolour brand word); the `label` still names the tab. The second
+   * argument carries the built-in label's `maxFontSizeMultiplier` and `style` (since 0.4.0).
+   */
+  renderLabel?: (isActive: boolean, label: BottomTabBarLabelProps) => ReactNode;
   /**
    * The tab's share of the bar's width (flex, default 1): give a long label ("Projeler /
    * Kanallar") 1.5 so it does not crowd its neighbour. The label never shrinks below the type scale.
@@ -103,6 +115,7 @@ export const BottomTabBar = ({
       {items.map((item) => {
         const isActive = item.key === activeKey;
         const color = theme.color[isActive ? "primary" : "text3"];
+        const labelWeight = isActive ? "semibold" : "medium";
         const variant = item.badgeVariant ?? "count";
         const hasBadge = isBadgeShown(variant, item.badge);
         const badge = item.badge ?? 0;
@@ -171,11 +184,18 @@ export const BottomTabBar = ({
               )}
             </View>
             {item.renderLabel ? (
-              item.renderLabel(isActive)
+              item.renderLabel(isActive, {
+                maxFontSizeMultiplier: maxScale,
+                style: {
+                  ...textStyle(theme, labelVariant, labelWeight),
+                  color,
+                  textAlign: "center",
+                },
+              })
             ) : (
               <Text
                 variant={labelVariant}
-                weight={isActive ? "semibold" : "medium"}
+                weight={labelWeight}
                 color={isActive ? "primary" : "text3"}
                 align="center"
                 numberOfLines={item.labelLines ?? 1}

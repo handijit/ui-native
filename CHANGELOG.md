@@ -5,6 +5,29 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- `Combobox` (`ComboboxOption`, `ComboboxProps`): a `Select` with a search box for long lists (81
+  provinces, a district list). Single choice; `searchPlaceholder`, `emptyMessage`, option
+  `description`. The search ignores Turkish case and marks; the result count and the chosen option
+  are announced as the list changes.
+- `normalizeSearchTerm` and `matchesSearch`: Turkish search folding without `Intl`, the same keys
+  as the web library's helpers.
+- `formatDecimal`: "1.234,5" (TASARIM §9).
+- `Progress` tones `primary` (the same fill as `brand`) and `accent`.
+- `Price` `discountPercent` takes a fraction: "%23,4" on the badge and "%23,4 indirim" read aloud.
+  Whole percents are unchanged.
+- `BottomTabBar` `renderLabel` receives a second argument (`BottomTabBarLabelProps`): the built-in
+  label's `maxFontSizeMultiplier` and resolved `style`. The one-argument form still works.
+- `BottomSheet` `toolbar`: fixed under the header while the body scrolls. `children` is optional.
+- Labels `noResults`, `resultCount`.
+
+### Fixed
+
+- `BottomSheet` draws the line above the footer only when it has a body.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
@@ -73,6 +96,7 @@ of the version being released and uses it as the GitHub Release note.
   `SkeletonText`, `Progress`, `Avatar`, `Dialog`, `ConfirmDialog`, `Menu`, `ChatBubble`,
   `MessageComposer`.
 
+[0.4.0]: https://github.com/handijit/ui-native/releases/tag/v0.4.0
 [0.3.0]: https://github.com/handijit/ui-native/releases/tag/v0.3.0
 [0.2.0]: https://github.com/handijit/ui-native/releases/tag/v0.2.0
 [0.1.0]: https://github.com/handijit/ui-native/releases/tag/v0.1.0

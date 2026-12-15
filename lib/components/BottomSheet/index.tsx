@@ -1,6 +1,6 @@
 import { scrimStyle } from "../../helpers/scrim.helper";
 import type { ReactElement, ReactNode } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { Children, useEffect, useMemo, useState } from "react";
 import {
   Animated,
   KeyboardAvoidingView,
@@ -33,8 +33,13 @@ export type BottomSheetProps = {
    * middle of the sheet, balanced against the close button.
    */
   headerAlign?: "start" | "center";
-  /** Scrolls when taller than the sheet (85% of the screen at most). */
-  children: ReactNode;
+  /** Under the header, stays in place while the body scrolls: `Combobox`'s search box. */
+  toolbar?: ReactNode;
+  /**
+   * Scrolls when taller than the sheet (85% of the screen at most). Without a body (nothing,
+   * `null`, `false`) the sheet draws no body and no line above the footer.
+   */
+  children?: ReactNode;
   /** Fixed under the body: the sheet's actions. */
   footer?: ReactNode;
   /**
@@ -60,6 +65,7 @@ export const BottomSheet = ({
   title,
   description,
   headerAlign = "start",
+  toolbar,
   children,
   footer,
   isDismissible = true,
@@ -70,6 +76,7 @@ export const BottomSheet = ({
   const styles = createStyles(theme);
   const insets = useSafeAreaInsets();
   const isCentered = headerAlign === "center";
+  const hasBody = Children.toArray(children).length > 0;
   const { height } = useWindowDimensions();
   const [progress] = useState(() => new Animated.Value(0));
   const [drag] = useState(() => new Animated.Value(0));
@@ -208,14 +215,21 @@ export const BottomSheet = ({
                 </Text>
               ) : null}
             </View>
-            <ScrollView
-              style={styles.body}
-              contentContainerStyle={styles.bodyContent}
-              keyboardShouldPersistTaps="handled"
-            >
-              {children}
-            </ScrollView>
-            {footer ? <View style={styles.footer}>{footer}</View> : null}
+            {toolbar ? <View style={styles.toolbar}>{toolbar}</View> : null}
+            {hasBody ? (
+              <ScrollView
+                style={styles.body}
+                contentContainerStyle={styles.bodyContent}
+                keyboardShouldPersistTaps="handled"
+              >
+                {children}
+              </ScrollView>
+            ) : null}
+            {footer ? (
+              <View style={[styles.footer, hasBody && styles.footerDivider]}>
+                {footer}
+              </View>
+            ) : null}
           </Animated.View>
         </KeyboardAvoidingView>
       </View>

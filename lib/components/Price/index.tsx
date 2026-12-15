@@ -3,6 +3,7 @@ import { View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 
 import { formatPrice } from "../../helpers/money.helper";
+import { formatDecimal } from "../../helpers/number.helper";
 import { useLabels } from "../../labels/LabelsProvider";
 import { useTheme } from "../../theme/ThemeProvider";
 import type { BadgeTone } from "../../types/common";
@@ -17,9 +18,12 @@ export type PriceProps = {
   amountKurus: number;
   /** The earlier price, struck through and read as "eski fiyat"; give it with a discount. */
   originalKurus?: number;
-  /** The discount as a whole percent; a badge ("%15") when above zero. */
+  /**
+   * The discount in percent; a badge when above zero. A fraction shows one decimal with a comma
+   * (`23.4` → "%23,4", `33.333` → "%33,3"); a whole percent stays "%15".
+   */
   discountPercent?: number;
-  /** The badge's text (default "%15"). */
+  /** The badge's text (default "%15", "%23,4"). */
   formatDiscount?: (percent: number) => string;
   /** The discount badge's tone (default `success`): a discount is not a problem (TASARIM §7). */
   discountTone?: BadgeTone;
@@ -48,7 +52,7 @@ export const Price = ({
   amountKurus,
   originalKurus,
   discountPercent,
-  formatDiscount = (percent) => `%${percent}`,
+  formatDiscount = (percent) => `%${formatDecimal(percent)}`,
   discountTone = "success",
   currency,
   size = "md",

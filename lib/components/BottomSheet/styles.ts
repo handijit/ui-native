@@ -36,6 +36,10 @@ const createStyles = (theme: Theme) =>
     // As wide as the close button, so a centred title sits in the middle of the sheet.
     balance: { width: 44 },
     description: { marginBottom: theme.space[2] },
+    toolbar: {
+      paddingHorizontal: theme.space[4],
+      paddingBottom: theme.space[3],
+    },
     body: { flexGrow: 0 },
     bodyContent: {
       paddingHorizontal: theme.space[4],
@@ -44,10 +48,10 @@ const createStyles = (theme: Theme) =>
     footer: {
       paddingHorizontal: theme.space[4],
       paddingTop: theme.space[3],
-      borderTopWidth: 1,
-      borderTopColor: theme.color.border,
       gap: theme.space[2],
     },
+    // The line between a body and the footer; a sheet without a body has none.
+    footerDivider: { borderTopWidth: 1, borderTopColor: theme.color.border },
   });
 
 export default createStyles;

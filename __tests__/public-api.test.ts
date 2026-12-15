@@ -85,6 +85,12 @@ const EXPECTED_EXPORTS = [
   // --- 0.3.0 ---
   "useMarks",
   // --- end 0.3.0 ---
+  // --- 0.4.0 ---
+  "Combobox",
+  "formatDecimal",
+  "matchesSearch",
+  "normalizeSearchTerm",
+  // --- end 0.4.0 ---
 ];
 
 it("exports exactly the public API", () => {

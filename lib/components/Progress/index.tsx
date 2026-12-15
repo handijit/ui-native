@@ -8,7 +8,9 @@ import type { ColorRole } from "../../types/theme";
 import { Text } from "../Text";
 import createStyles from "./styles";
 
-export type ProgressTone = "brand" | "success" | "warning" | "danger";
+/** `brand` and `primary` are the same fill; `accent` is the brand's second colour. */
+export type ProgressTone =
+  "brand" | "primary" | "accent" | "success" | "warning" | "danger";
 
 export type ProgressProps = {
   value: number;
@@ -29,6 +31,8 @@ export type ProgressProps = {
 
 const FILL: Record<ProgressTone, ColorRole> = {
   brand: "primary",
+  primary: "primary",
+  accent: "accent",
   success: "successSolid",
   warning: "warningSolid",
   danger: "dangerSolid",
