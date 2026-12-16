@@ -5,10 +5,17 @@ type Camel<S extends string> = S extends `${infer Head}-${infer Tail}`
   ? `${Head}${Capitalize<Camel<Tail>>}`
   : S;
 
+/**
+ * The native-only colour roles: not in the web tokens, each starts from a design role (see
+ * `createTheme`) so it looks right until a brand sets it. The `premium` roles draw
+ * `Surface tone="premium"`, a dark card with a fine metallic frame (a thank-you card).
+ */
+export type NativeColorRole =
+  "premiumSurface" | "onPremiumSurface" | "premiumText" | "premiumLine";
+
 /** A colour role of the design system, e.g. `primary`, `bgSurface`, `successFg`. */
-export type ColorRole = Camel<
-  keyof (typeof TOKENS)["themes"]["light"] & string
->;
+export type ColorRole =
+  Camel<keyof (typeof TOKENS)["themes"]["light"] & string> | NativeColorRole;
 
 /**
  * A typography role: one of the design scale (`body`, `title4`, `caption`…) or a native role.

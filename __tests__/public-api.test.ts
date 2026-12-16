@@ -92,6 +92,12 @@ const EXPECTED_EXPORTS = [
   "normalizeSearchTerm",
   // --- end 0.4.0 ---
   // 0.5.0 adds props and icon names, no exports.
+  // --- 0.7.0 ---
+  "DateInput",
+  "formatShortDate",
+  "maskShortDate",
+  "parseShortDate",
+  // --- end 0.7.0 ---
 ];
 
 it("exports exactly the public API", () => {

@@ -69,6 +69,10 @@ export const DEFAULT_LABELS = {
   noResults: "Eşleşen sonuç yok.",
   resultCount: (count: number) => `${count} sonuç`,
   // --- end 0.4.0 ---
+  // --- 0.7.0 ---
+  datePlaceholder: "GG.AA.YYYY",
+  dateHint: "Gün, ay ve yıl; örneğin 16.12.2026",
+  // --- end 0.7.0 ---
 } as const;
 
 export type Labels = {

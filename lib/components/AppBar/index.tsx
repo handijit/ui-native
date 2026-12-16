@@ -25,6 +25,16 @@ export type AppBarProps = {
   subtitle?: string;
   /** Shows the back button (labels.back); the app pops its navigator here. */
   onBack?: () => void;
+  /**
+   * Shows a close button (an X, labels.close "Kapat") for a modal-like screen: a flow that leaves
+   * as a whole (a new application, a finished payment). The app dismisses the screen here.
+   */
+  onClose?: () => void;
+  /**
+   * Where the close button sits (default `start`, in place of back). `end` puts it after the
+   * actions, the outcome screen of a flow. With `onBack` as well, it is always at the end.
+   */
+  closePlacement?: "start" | "end";
   /** IconButtons (or a Menu) at the end. */
   actions?: ReactNode;
   /** Pads the bar below the status bar (default on); off when a navigator header already does. */
@@ -35,13 +45,17 @@ export type AppBarProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** The top bar of a screen: back, title and subtitle, actions; sits below the status bar. */
+/**
+ * The top bar of a screen: back or close, title and subtitle, actions; sits below the status bar.
+ */
 export const AppBar = ({
   title,
   titleVariant = "title4",
   titleWeight,
   subtitle,
   onBack,
+  onClose,
+  closePlacement = "start",
   actions,
   hasSafeAreaTop = true,
   isFlat = false,
@@ -52,6 +66,24 @@ export const AppBar = ({
   const labels = useLabels();
   const styles = createStyles(theme);
   const insets = useSafeAreaInsets();
+  const closeButton = onClose ? (
+    <IconButton
+      aria-label={labels.close}
+      onPress={onClose}
+      renderIcon={(color) => <Icon name="xLg" size={20} color={color} />}
+    />
+  ) : null;
+  const isCloseAtStart = closePlacement === "start" && !onBack;
+  const leading = onBack ? (
+    <IconButton
+      aria-label={labels.back}
+      onPress={onBack}
+      renderIcon={(color) => <Icon name="arrowLeft" size={22} color={color} />}
+    />
+  ) : isCloseAtStart ? (
+    closeButton
+  ) : null;
+  const trailing = isCloseAtStart ? null : closeButton;
   return (
     <View
       testID={testID}
@@ -63,17 +95,9 @@ export const AppBar = ({
       ]}
     >
       <View style={styles.row}>
-        {onBack ? (
-          <IconButton
-            aria-label={labels.back}
-            onPress={onBack}
-            renderIcon={(color) => (
-              <Icon name="arrowLeft" size={22} color={color} />
-            )}
-          />
-        ) : null}
+        {leading}
         <View
-          style={[styles.title, !onBack && { paddingLeft: theme.space[2] }]}
+          style={[styles.title, !leading && { paddingLeft: theme.space[2] }]}
         >
           <Text
             role="heading"
@@ -90,6 +114,7 @@ export const AppBar = ({
           ) : null}
         </View>
         {actions ? <View style={styles.actions}>{actions}</View> : null}
+        {trailing}
       </View>
     </View>
   );

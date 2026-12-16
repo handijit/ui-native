@@ -81,6 +81,37 @@ pressed, the web's `link` / `link-hover`. Both equal `primaryText` until a brand
 brand can colour its links apart from its primary: `light: { link: "#11623a", linkHover: "#0b4428" }`.
 `checkTheme` checks both on `bgPage`, `bgSurface` and `bgRaised`.
 
+A premium card (a thank-you card in dark and gold) is `Surface tone="premium"`, drawn with four
+native roles that the web tokens do not have: `premiumSurface` (the fill), `onPremiumSurface` (its
+text), `premiumText` (a metallic headline or signature) and `premiumLine` (the frame). They start
+from design roles (light: an ink card, `text`, with white words; dark: `bgInset`; both framed and
+headed in `favorite`) until a brand sets them:
+
+```ts
+const BRAND: Brand = {
+  light: {
+    premiumSurface: "#1e1f24",
+    onPremiumSurface: "#f3e7c8",
+    premiumText: "#e9cf8e",
+    premiumLine: "#c9a45c",
+  },
+};
+```
+
+`checkTheme` checks `onPremiumSurface` and `premiumText` (4.5:1) and `premiumLine` (3:1) on
+`premiumSurface`. A framed card is a padded `premium` surface around a bordered one:
+
+```tsx
+<Surface tone="premium" radius="md" padding={2}>
+  <Surface tone="premium" radius="sm" hasBorder>
+    <Text color="premiumText">İyi ki varsın.</Text>
+    <Text color={SURFACE_TEXT.premium}>Örnek Kullanıcı</Text>
+  </Surface>
+</Surface>
+```
+
+The fill is solid: React Native draws no gradient without a native library.
+
 ### Brand marks
 
 Colours of the brand that are not roles (the logo's orange, an illustration's green) go in
@@ -152,24 +183,24 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 
 ### Surfaces and navigation
 
-| Component                | Notes                                                                                                                                                                                                                                         |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Card`                   | `onPress`, `isSelected`, `isFlush`, `aria-label`                                                                                                                                                                                              |
-| `ListGroup` + `ListItem` | item: `title`, `description`, `renderIcon(color)`, `value`, `trailing`, `hasChevron`, `variant`: `default` · `destructive`, `isDisabled`                                                                                                      |
-| `DescriptionList`        | `items` `{ term, description }`, `valueAlign`                                                                                                                                                                                                 |
-| `TotalsList`             | `items` `{ term, description, isTotal, isNegative }` (preformatted amounts)                                                                                                                                                                   |
-| `SectionHeader`          | `title`, `description`, `action`, `size`                                                                                                                                                                                                      |
-| `Divider`                | `label`                                                                                                                                                                                                                                       |
-| `AppBar`                 | `title`, `titleVariant` (typography role, `title4`), `titleWeight`, `subtitle`, `onBack`, `actions`, `hasSafeAreaTop`, `isFlat`                                                                                                               |
-| `Tabs` / `StatusTabs`    | `items` `{ id, label, count }`, `activeId`, `onChange`, `isScrollable`                                                                                                                                                                        |
-| `BottomTabBar`           | `items` `{ key, label, renderIcon(color, isActive), badge, badgeTone, badgeVariant, badgeLabel, weight, labelLines, onLongPress, longPressActionLabel, longPressHint }`, `activeKey`, `onSelect`, `hasBadgeRing`, `labelVariant` (`tabLabel`) |
-| `Surface`                | `tone`: `page` · `surface` · `raised` · `inset` · `primarySoft` · `accentSoft` · `brand` · `brandDeep`; `radius`, `padding`, `hasBorder`; no press; text on it takes `SURFACE_TEXT[tone]`                                                     |
-| `StickyActionBar`        | `info`, actions as `children`, `hasSafeAreaBottom`                                                                                                                                                                                            |
-| `PageIndicator`          | `count`, `index`, `onChange`                                                                                                                                                                                                                  |
-| `Steps`                  | `steps`, `currentIndex`, `variant`: `segmented` · `stepper`                                                                                                                                                                                   |
-| `Timeline`               | `events` `{ id, title, time, description, status }`                                                                                                                                                                                           |
-| `Avatar`                 | `name`, `imageUrl` (initials on error), `size`, `shape`, `hasRing`                                                                                                                                                                            |
-| `Menu`                   | `items` `{ id, label, renderIcon, onSelect, isDisabled, isDanger }`, `label`, `align`                                                                                                                                                         |
+| Component                | Notes                                                                                                                                                                                                                                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Card`                   | `onPress`, `isSelected`, `isFlush`, `aria-label`                                                                                                                                                                                                                                                                  |
+| `ListGroup` + `ListItem` | item: `title`, `description`, `renderIcon(color)`, `value`, `trailing`, `hasChevron`, `variant`: `default` · `destructive`, `isDisabled`                                                                                                                                                                          |
+| `DescriptionList`        | `items` `{ term, description }`, `valueAlign`                                                                                                                                                                                                                                                                     |
+| `TotalsList`             | `items` `{ term, description, isTotal, isNegative }` (preformatted amounts)                                                                                                                                                                                                                                       |
+| `SectionHeader`          | `title`, `description`, `action`, `size`                                                                                                                                                                                                                                                                          |
+| `Divider`                | `label`                                                                                                                                                                                                                                                                                                           |
+| `AppBar`                 | `title`, `titleVariant` (typography role, `title4`), `titleWeight`, `subtitle`, `onBack`, `onClose` (an X named `labels.close`, "Kapat", for a modal-like screen), `closePlacement`: `start` (default, in place of back) · `end` (after the actions; always with `onBack`), `actions`, `hasSafeAreaTop`, `isFlat` |
+| `Tabs` / `StatusTabs`    | `items` `{ id, label, count }`, `activeId`, `onChange`, `isScrollable`                                                                                                                                                                                                                                            |
+| `BottomTabBar`           | `items` `{ key, label, renderIcon(color, isActive), badge, badgeTone, badgeVariant, badgeLabel, weight, labelLines, onLongPress, longPressActionLabel, longPressHint }`, `activeKey`, `onSelect`, `hasBadgeRing`, `labelVariant` (`tabLabel`)                                                                     |
+| `Surface`                | `tone`: `page` · `surface` · `raised` · `inset` · `primarySoft` · `accentSoft` · `brand` · `brandDeep` · `premium`; `radius`, `padding`, `hasBorder`; no press; text on it takes `SURFACE_TEXT[tone]`                                                                                                             |
+| `StickyActionBar`        | `info`, actions as `children`, `hasSafeAreaBottom`                                                                                                                                                                                                                                                                |
+| `PageIndicator`          | `count`, `index`, `onChange`                                                                                                                                                                                                                                                                                      |
+| `Steps`                  | `steps`, `currentIndex`, `variant`: `segmented` · `stepper`                                                                                                                                                                                                                                                       |
+| `Timeline`               | `events` `{ id, title, time, description, status }`                                                                                                                                                                                                                                                               |
+| `Avatar`                 | `name`, `imageUrl` (initials on error), `size`, `shape`, `hasRing`                                                                                                                                                                                                                                                |
+| `Menu`                   | `items` `{ id, label, renderIcon, onSelect, isDisabled, isDanger }`, `label`, `align`                                                                                                                                                                                                                             |
 
 ### Feedback and overlays
 
@@ -218,6 +249,9 @@ items take `badgeTone: "primary"` or `"accent"`; `hasBadgeRing` sets them off fr
 `normalizeSearchTerm` / `matchesSearch` fold Turkish case (İ, I, ı) and marks without `Intl` ("sanliurfa"
 finds "Şanlıurfa"), the keys of the web library's helpers; `Combobox` filters with them.
 `formatDecimal(value, maxFractionDigits = 1)` writes "1.234,5".
+`maskShortDate` puts the dots into typed digits ("1612" → "16.12"), `parseShortDate("16.12.2026")`
+gives "2026-12-16" (or `null` for anything not a real day) and `formatShortDate("2026-12-16")` gives
+"16.12.2026" (a `RangeError` for anything not an ISO calendar day); `DateInput` uses all three.
 
 ## Labels
 

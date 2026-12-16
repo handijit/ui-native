@@ -189,6 +189,7 @@ export type {
   ControlSizes,
   FontFace,
   FontWeightName,
+  NativeColorRole,
   RadiusName,
   SchemePreference,
   SpaceStep,
@@ -200,3 +201,12 @@ export type {
 export { matchesSearch, normalizeSearchTerm } from "./helpers/search.helper";
 export { formatDecimal } from "./helpers/number.helper";
 // --- end 0.4.0 ---
+// --- 0.7.0 ---
+export { DateInput } from "./components/DateInput";
+export type { DateInputProps } from "./components/DateInput";
+export {
+  formatShortDate,
+  maskShortDate,
+  parseShortDate,
+} from "./helpers/date.helper";
+// --- end 0.7.0 ---

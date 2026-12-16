@@ -5,6 +5,27 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
+What the Hayrat Dolap app found missing (M8: Teşekkür Kartı, the application form).
+
+### Added
+
+- `Surface` tone `premium`: a dark card with a metallic frame (a thank-you card). Four native colour
+  roles draw it, `premiumSurface`, `onPremiumSurface`, `premiumText` and `premiumLine` (type
+  `NativeColorRole`, part of `ColorRole`); they start from design roles (light `text` with
+  `bgSurface` words, dark `bgInset` with `text` words, `favorite` for the accent and the frame), so a
+  brand sets its own gold. `SURFACE_TEXT.premium` is `onPremiumSurface`. `checkTheme` checks
+  `onPremiumSurface` and `premiumText` at 4.5:1 and `premiumLine` at 3:1 on `premiumSurface`.
+- `DateInput` (`DateInputProps`): a calendar day typed as GG.AA.YYYY on an ISO `value`; the dots go
+  in as the digits are typed, a number pad opens, text that is incomplete or not a real day
+  ("31.02.2026") is drawn invalid when the field loses focus, and the format is read after the
+  label. No calendar and no native dependency.
+- `maskShortDate`, `parseShortDate`, `formatShortDate`: the GG.AA.YYYY helpers `DateInput` uses.
+- `AppBar` `onClose` and `closePlacement` (`start`, the default, or `end`): an X button named
+  `labels.close` ("Kapat") for a modal-like screen; with `onBack` as well it sits at the end.
+- Labels `datePlaceholder`, `dateHint`.
+
 ## [0.6.0] - 2026-12-15
 
 What the Hayrat Dolap app found missing.

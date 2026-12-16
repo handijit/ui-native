@@ -14,7 +14,8 @@ export type SurfaceTone =
   | "primarySoft"
   | "accentSoft"
   | "brand"
-  | "brandDeep";
+  | "brandDeep"
+  | "premium";
 
 const FILLS: Record<SurfaceTone, ColorRole> = {
   page: "bgPage",
@@ -25,6 +26,7 @@ const FILLS: Record<SurfaceTone, ColorRole> = {
   accentSoft: "accentSoft",
   brand: "brandSurface",
   brandDeep: "brandSurfaceDeep",
+  premium: "premiumSurface",
 };
 
 const BORDERS: Record<SurfaceTone, ColorRole> = {
@@ -36,11 +38,13 @@ const BORDERS: Record<SurfaceTone, ColorRole> = {
   accentSoft: "border",
   brand: "brandSurfaceDeep",
   brandDeep: "brandSurfaceDeep",
+  premium: "premiumLine",
 };
 
 /**
  * The text role that reads on each tone (`checkTheme` holds these pairs): pass it to `Text`'s
- * `color` inside a `brand` surface, where the default `text` would not read.
+ * `color` inside a `brand` or `premium` surface, where the default `text` would not read. On
+ * `premium`, a headline or a signature may take `premiumText` (the metallic accent) instead.
  */
 export const SURFACE_TEXT: Readonly<Record<SurfaceTone, ColorRole>> = {
   page: "text",
@@ -51,6 +55,7 @@ export const SURFACE_TEXT: Readonly<Record<SurfaceTone, ColorRole>> = {
   accentSoft: "accentText",
   brand: "onBrandSurface",
   brandDeep: "onBrandSurface",
+  premium: "onPremiumSurface",
 };
 
 export type SurfaceProps = {
@@ -61,7 +66,10 @@ export type SurfaceProps = {
   radius?: RadiusName | "none";
   /** The inner padding as a spacing step (default 4, 16 points; 0 for none). */
   padding?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8;
-  /** A 1-point border in the tone's line colour. */
+  /**
+   * A 1-point border in the tone's line colour. On `premium` it is the metallic frame: a
+   * `premium` surface with padding around a bordered `premium` surface draws a framed card.
+   */
   hasBorder?: boolean;
   testID?: string;
   /** Layout only (margin, flex, direction). */
