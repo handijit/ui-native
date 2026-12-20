@@ -101,4 +101,31 @@ describe("contrast and checkTheme", () => {
       },
     ]);
   });
+
+  it("gates white on the resting coral at 3.9:1 and the pressed coral at AA", () => {
+    const light = createTheme("light");
+    expect(light.color.accent).toBe("#e54728");
+    expect(light.color.onAccent).toBe("#ffffff");
+    expect(contrast(light.color.onAccent, light.color.accent)).toBe(3.99);
+    expect(
+      checkTheme(
+        createTheme("light", {
+          light: { accent: "#ec5534", accentActive: "#e24b2a" },
+        })
+      )
+    ).toEqual([
+      {
+        foreground: "onAccent",
+        background: "accent",
+        ratio: 3.55,
+        minimum: 3.9,
+      },
+      {
+        foreground: "onAccent",
+        background: "accentActive",
+        ratio: 3.98,
+        minimum: 4.5,
+      },
+    ]);
+  });
 });

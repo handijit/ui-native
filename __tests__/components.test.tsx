@@ -166,6 +166,22 @@ describe("IconButton", () => {
     }
   );
 
+  it.each(["light", "dark"] as const)(
+    "draws a white icon on the accent fill in %s",
+    async (scheme) => {
+      const renderIcon = jest.fn((c: string) => <Icon name="xLg" color={c} />);
+      await withTheme(
+        <IconButton
+          variant="accent"
+          aria-label="Sepete ekle"
+          renderIcon={renderIcon}
+        />,
+        scheme
+      );
+      expect(renderIcon).toHaveBeenCalledWith("#ffffff", false);
+    }
+  );
+
   it("is disabled in the disabled colours", async () => {
     const renderIcon = jest.fn((c: string) => <Icon name="xLg" color={c} />);
     await withTheme(

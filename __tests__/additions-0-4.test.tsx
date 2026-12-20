@@ -105,7 +105,7 @@ describe("Progress tones 0.4", () => {
       walk(children);
     };
     walk(screen.toJSON());
-    expect(backgrounds).toEqual(expect.arrayContaining(["#2661fa", "#fb6041"]));
+    expect(backgrounds).toEqual(expect.arrayContaining(["#2661fa", "#e54728"]));
   });
 });
 

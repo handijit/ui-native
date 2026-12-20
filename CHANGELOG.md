@@ -5,6 +5,22 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-20
+
+The conversion coral of `@handijitcom/ui` 4.13.0 (TASARIM §7).
+
+### Changed
+
+- **The coral is one step darker and carries white.** `accent` `#fb6041` → `#e54728`,
+  `accentHover` `#f99884` → `#d73817`, `accentActive` `#f05133` → `#cf300c`, `onAccent` ink
+  `#091122` → white `#ffffff`, in both schemes (tokens of `@handijitcom/ui` 4.13.0). What an app
+  sees: `Button` and `IconButton` `accent`, a solid `accent` `Badge`, an `accent` `CountBadge` and
+  `Progress tone="accent"` draw on the deeper coral, with white text and icons. `accentText` and
+  `accentSoft` are unchanged.
+- **`checkTheme` carries the recorded exception.** `onAccent` on `accent` is checked at 3.9:1 (white
+  on the resting coral is 3.99:1); `onAccent` on `accentActive` is a new pair at 4.5:1, so the
+  pressed coral keeps AA.
+
 ## [0.7.0] - 2026-12-16
 
 What the Hayrat Dolap app found missing (M8: Teşekkür Kartı, the application form).
@@ -150,6 +166,8 @@ What the Hayrat Dolap app found missing.
   `SkeletonText`, `Progress`, `Avatar`, `Dialog`, `ConfirmDialog`, `Menu`, `ChatBubble`,
   `MessageComposer`.
 
+[0.8.0]: https://github.com/handijit/ui-native/releases/tag/v0.8.0
+[0.7.0]: https://github.com/handijit/ui-native/releases/tag/v0.7.0
 [0.6.0]: https://github.com/handijit/ui-native/releases/tag/v0.6.0
 [0.5.0]: https://github.com/handijit/ui-native/releases/tag/v0.5.0
 [0.4.0]: https://github.com/handijit/ui-native/releases/tag/v0.4.0

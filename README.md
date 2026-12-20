@@ -74,7 +74,13 @@ expect(checkTheme(createTheme("light", BRAND))).toEqual([]);
 expect(checkTheme(createTheme("dark", BRAND))).toEqual([]);
 ```
 
-`checkTheme` lists every text and background pair the components draw that misses WCAG AA.
+`checkTheme` lists every text and background pair the components draw that misses WCAG AA. One
+pair carries the design's recorded exception (TASARIM §7): `onAccent` on the resting `accent` is
+gated at 3.9:1 (the Han Dijit coral `#e54728` with white is 3.99:1); on `accentActive` it keeps
+4.5:1.
+
+Anything drawn on an `accent` fill (`Button` and `IconButton` `accent`, a solid `accent` `Badge`, an
+`accent` `CountBadge`) takes `onAccent`: white in the Han Dijit themes.
 
 Links (`TextLink`, a `Checkbox` `labelLink`) draw with the `link` role and `linkHover` while
 pressed, the web's `link` / `link-hover`. Both equal `primaryText` until a brand sets them, so a

@@ -170,6 +170,7 @@ describe("CountBadge 0.2", () => {
       borderColor: createTheme("dark").color.bgSurface,
       backgroundColor: createTheme("dark").color.accent,
     });
+    expect(flat(screen.getByText("3").props.style).color).toBe("#ffffff");
     expect(screen.getByLabelText("Yeni gönderi")).toBeOnTheScreen();
     expect(screen.getByLabelText("yeni")).toBeOnTheScreen();
     expect(flat(screen.getByTestId("plain").props.style).width).toBe(14);
@@ -179,10 +180,10 @@ describe("CountBadge 0.2", () => {
 });
 
 describe("Badge brand tones", () => {
-  it.each<[BadgeTone, string, string]>([
-    ["primary", "#f4f7fd", "#2661fa"],
-    ["accent", "#fdf5f2", "#fb6041"],
-  ])("draws %s soft, solid and outline", async (tone, soft, solid) => {
+  it.each<[BadgeTone, string, string, string]>([
+    ["primary", "#f4f7fd", "#2661fa", "#ffffff"],
+    ["accent", "#fdf5f2", "#e54728", "#ffffff"],
+  ])("draws %s soft, solid and outline", async (tone, soft, solid, onSolid) => {
     await withTheme(
       <>
         <Badge tone={tone} testID="soft">
@@ -202,6 +203,7 @@ describe("Badge brand tones", () => {
     expect(flat(screen.getByTestId("solid").props.style).backgroundColor).toBe(
       solid
     );
+    expect(flat(screen.getByText("Kampanya").props.style).color).toBe(onSolid);
     expect(
       flat(screen.getByTestId("outline").props.style).backgroundColor
     ).toBe("transparent");

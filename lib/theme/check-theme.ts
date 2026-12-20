@@ -1,7 +1,10 @@
 import { contrast } from "../helpers/contrast.helper";
 import type { ColorRole, Theme } from "../types/theme";
 
-/** A text and background pair the components draw, with the WCAG AA minimum it must meet. */
+/**
+ * A text and background pair the components draw, with the WCAG AA minimum it must meet (one
+ * recorded exception: `onAccent` on `accent`).
+ */
 const PAIRS: ReadonlyArray<readonly [ColorRole, ColorRole, number]> = [
   ["text", "bgPage", 4.5],
   ["text", "bgSurface", 4.5],
@@ -18,7 +21,10 @@ const PAIRS: ReadonlyArray<readonly [ColorRole, ColorRole, number]> = [
   ["linkHover", "bgPage", 4.5],
   ["linkHover", "bgSurface", 4.5],
   ["linkHover", "bgRaised", 4.5],
-  ["onAccent", "accent", 4.5],
+  // Exception (TASARIM §7): white on the resting coral is 3.99:1, gated at 3.9:1; the pressed
+  // coral keeps AA.
+  ["onAccent", "accent", 3.9],
+  ["onAccent", "accentActive", 4.5],
   ["accentText", "accentSoft", 4.5],
   ["dangerFg", "dangerBg", 4.5],
   ["dangerOnSolid", "dangerSolid", 4.5],
