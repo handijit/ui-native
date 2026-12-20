@@ -5,6 +5,24 @@ of the version being released and uses it as the GitHub Release note.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-20
+
+The white light page of `@handijitcom/ui` 4.14.0 (TASARIM §7).
+
+### Changed
+
+- **The light page is white.** `bgPage` in the light theme `#f4f6fb` → `#ffffff`, the same as
+  `bgSurface` (tokens of `@handijitcom/ui` 4.14.0). What an app sees: every screen on `bgPage` turns
+  white in light; `Card`, `ListGroup`, `ChatBubble`, `Dialog`, `Menu`, `AppBar`, `BottomTabBar`,
+  `StickyActionBar` and `MessageComposer` keep their borders and hairlines, which now carry the
+  separation alone. The dark theme is unchanged.
+- **A `Surface` on the page draws its border.** `hasBorder` unset now turns the border on when the
+  tone's fill equals `bgPage` (`surface` in light; never `page`), so a white surface stays apart from
+  the white page; `hasBorder={false}` leaves it off. A brand with a page a step under its surface
+  draws as before.
+- **`checkTheme` holds the border on a white page.** When `bgPage` equals `bgSurface`, `border` on
+  `bgPage` is checked at 1.25:1 (the Han Dijit light border is 1.29:1).
+
 ## [0.8.0] - 2026-12-20
 
 The conversion coral of `@handijitcom/ui` 4.13.0 (TASARIM §7).
@@ -166,6 +184,7 @@ What the Hayrat Dolap app found missing.
   `SkeletonText`, `Progress`, `Avatar`, `Dialog`, `ConfirmDialog`, `Menu`, `ChatBubble`,
   `MessageComposer`.
 
+[0.9.0]: https://github.com/handijit/ui-native/releases/tag/v0.9.0
 [0.8.0]: https://github.com/handijit/ui-native/releases/tag/v0.8.0
 [0.7.0]: https://github.com/handijit/ui-native/releases/tag/v0.7.0
 [0.6.0]: https://github.com/handijit/ui-native/releases/tag/v0.6.0

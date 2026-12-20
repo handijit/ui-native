@@ -5,7 +5,8 @@ describe("createTheme", () => {
   it("turns the tokens into native values", () => {
     const theme = createTheme("light");
     expect(theme.scheme).toBe("light");
-    expect(theme.color.bgPage).toBe("#f4f6fb");
+    expect(theme.color.bgPage).toBe("#ffffff");
+    expect(theme.color.bgSurface).toBe("#ffffff");
     expect(theme.color.text2).toBe("#515b6e");
     expect(theme.space[4]).toBe(16);
     expect(theme.radius.box).toBe(12);
@@ -100,6 +101,29 @@ describe("contrast and checkTheme", () => {
         minimum: 4.5,
       },
     ]);
+  });
+
+  it("holds the border on a page the colour of the surface", () => {
+    const light = createTheme("light");
+    expect(contrast(light.color.border, light.color.bgPage)).toBe(1.29);
+    expect(
+      checkTheme(createTheme("light", { light: { border: "#eceff4" } }))
+    ).toEqual([
+      {
+        foreground: "border",
+        background: "bgPage",
+        ratio: 1.15,
+        minimum: 1.25,
+      },
+    ]);
+    // A page a step under the surface separates by its fill; the border is not held there.
+    expect(
+      checkTheme(
+        createTheme("light", {
+          light: { bgPage: "#f1f3f7", border: "#e3e6ee" },
+        })
+      )
+    ).toEqual([]);
   });
 
   it("gates white on the resting coral at 3.9:1 and the pressed coral at AA", () => {

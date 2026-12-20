@@ -237,13 +237,43 @@ describe("Surface", () => {
     expect(screen.getByText("İçerik")).toBeOnTheScreen();
   });
 
-  it("is a flat band by default", async () => {
+  it("is a flat band by default, bordered on the white light page", async () => {
     await withTheme(<Surface testID="s" />);
     expect(flat(screen.getByTestId("s").props.style)).toMatchObject({
       backgroundColor: "#ffffff",
       borderRadius: 0,
       padding: 16,
+      borderWidth: 1,
+      borderColor: "#dee3ed",
     });
+  });
+
+  it("leaves the border off where the fill differs from the page, or when asked", async () => {
+    const { rerender } = await withTheme(<Surface testID="s" />, "dark");
+    expect(
+      flat(screen.getByTestId("s").props.style).borderWidth
+    ).toBeUndefined();
+    await rerender(
+      <ThemeProvider scheme="light">
+        <Surface tone="page" testID="s" />
+      </ThemeProvider>
+    );
+    expect(
+      flat(screen.getByTestId("s").props.style).borderWidth
+    ).toBeUndefined();
+    await rerender(
+      <ThemeProvider scheme="light">
+        <Surface hasBorder={false} testID="s" />
+      </ThemeProvider>
+    );
+    expect(
+      flat(screen.getByTestId("s").props.style).borderWidth
+    ).toBeUndefined();
+    await rerender(
+      <ThemeProvider scheme="light" brand={{ light: { bgPage: "#f1f3f7" } }}>
+        <Surface testID="s" />
+      </ThemeProvider>
+    );
     expect(
       flat(screen.getByTestId("s").props.style).borderWidth
     ).toBeUndefined();

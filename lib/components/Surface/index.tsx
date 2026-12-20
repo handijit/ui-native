@@ -67,7 +67,9 @@ export type SurfaceProps = {
   /** The inner padding as a spacing step (default 4, 16 points; 0 for none). */
   padding?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8;
   /**
-   * A 1-point border in the tone's line colour. On `premium` it is the metallic frame: a
+   * A 1-point border in the tone's line colour. Unset, a surface whose fill is the page colour
+   * (`surface` in the light theme, where the page is white) draws it, so it stays apart from the
+   * page; `false` leaves it off (a surface inside a card). On `premium` it is the metallic frame: a
    * `premium` surface with padding around a bordered `premium` surface draws a framed card.
    */
   hasBorder?: boolean;
@@ -85,21 +87,26 @@ export const Surface = ({
   tone = "surface",
   radius = "none",
   padding = 4,
-  hasBorder = false,
+  hasBorder,
   testID,
   style,
 }: SurfaceProps): ReactElement => {
   const theme = useTheme();
+  const fill = theme.color[FILLS[tone]];
+  const isBordered =
+    hasBorder ??
+    (tone !== "page" &&
+      fill.toLowerCase() === theme.color.bgPage.toLowerCase());
   return (
     <View
       testID={testID}
       style={[
         {
-          backgroundColor: theme.color[FILLS[tone]],
+          backgroundColor: fill,
           borderRadius: radius === "none" ? 0 : theme.radius[radius],
           padding: theme.space[padding],
         },
-        hasBorder && {
+        isBordered && {
           borderWidth: 1,
           borderColor: theme.color[BORDERS[tone]],
         },

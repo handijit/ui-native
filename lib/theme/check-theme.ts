@@ -53,12 +53,24 @@ export type ContrastProblem = {
 };
 
 /**
+ * A surface whose fill is the page colour (the light theme's white page and white card) is told
+ * apart by its `border` alone, held at the design's border minimum on the page (TASARIM §7).
+ */
+const PAGE_BORDER = 1.25;
+
+/**
  * The colour pairs of a theme that miss WCAG AA. An app with a brand calls it in a test for both
  * schemes, so a brand colour that fails is caught before a screen ships. `theme.marks` are not
  * checked: they are never text.
  */
-export const checkTheme = (theme: Theme): ContrastProblem[] =>
-  PAIRS.flatMap(([foreground, background, minimum]) => {
+export const checkTheme = (theme: Theme): ContrastProblem[] => {
+  const { bgPage, bgSurface } = theme.color;
+  const pairs =
+    bgPage.toLowerCase() === bgSurface.toLowerCase()
+      ? [...PAIRS, ["border", "bgPage", PAGE_BORDER] as const]
+      : PAIRS;
+  return pairs.flatMap(([foreground, background, minimum]) => {
     const ratio = contrast(theme.color[foreground], theme.color[background]);
     return ratio < minimum ? [{ foreground, background, ratio, minimum }] : [];
   });
+};

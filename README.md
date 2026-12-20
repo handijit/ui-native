@@ -79,6 +79,11 @@ pair carries the design's recorded exception (TASARIM §7): `onAccent` on the re
 gated at 3.9:1 (the Han Dijit coral `#e54728` with white is 3.99:1); on `accentActive` it keeps
 4.5:1.
 
+In the light theme the page is white, the same as `bgSurface`: a card, a list group or a `Surface`
+stands apart from the page by its `border` alone. When a theme's `bgPage` equals its `bgSurface`,
+`checkTheme` also holds `border` at 1.25:1 on `bgPage`; a brand whose page sits a step under its
+surface (a grey page behind white cards) separates by the fill, and the border is not held.
+
 Anything drawn on an `accent` fill (`Button` and `IconButton` `accent`, a solid `accent` `Badge`, an
 `accent` `CountBadge`) takes `onAccent`: white in the Han Dijit themes.
 
@@ -200,7 +205,7 @@ without it. `ToastHub` wraps its children in a `flex: 1` view; put it once near 
 | `AppBar`                 | `title`, `titleVariant` (typography role, `title4`), `titleWeight`, `subtitle`, `onBack`, `onClose` (an X named `labels.close`, "Kapat", for a modal-like screen), `closePlacement`: `start` (default, in place of back) · `end` (after the actions; always with `onBack`), `actions`, `hasSafeAreaTop`, `isFlat` |
 | `Tabs` / `StatusTabs`    | `items` `{ id, label, count }`, `activeId`, `onChange`, `isScrollable`                                                                                                                                                                                                                                            |
 | `BottomTabBar`           | `items` `{ key, label, renderIcon(color, isActive), badge, badgeTone, badgeVariant, badgeLabel, weight, labelLines, onLongPress, longPressActionLabel, longPressHint }`, `activeKey`, `onSelect`, `hasBadgeRing`, `labelVariant` (`tabLabel`)                                                                     |
-| `Surface`                | `tone`: `page` · `surface` · `raised` · `inset` · `primarySoft` · `accentSoft` · `brand` · `brandDeep` · `premium`; `radius`, `padding`, `hasBorder`; no press; text on it takes `SURFACE_TEXT[tone]`                                                                                                             |
+| `Surface`                | `tone`: `page` · `surface` · `raised` · `inset` · `primarySoft` · `accentSoft` · `brand` · `brandDeep` · `premium`; `radius`, `padding`, `hasBorder` (unset: on when the fill is the page colour); no press; text on it takes `SURFACE_TEXT[tone]`                                                                |
 | `StickyActionBar`        | `info`, actions as `children`, `hasSafeAreaBottom`                                                                                                                                                                                                                                                                |
 | `PageIndicator`          | `count`, `index`, `onChange`                                                                                                                                                                                                                                                                                      |
 | `Steps`                  | `steps`, `currentIndex`, `variant`: `segmented` · `stepper`                                                                                                                                                                                                                                                       |
